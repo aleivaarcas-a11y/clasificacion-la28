@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Clasificación olímpica LA28</title>
+<meta name="claude:search" content="Calendario interactivo de clasificación para los Juegos Olímpicos de Los Ángeles 2028. Reúne todas las federaciones internacionales con icono, línea del tiempo, calendario mensual, lista cronológica, fechas finales de los rankings, total de plazas por evento, enlaces a cada torneo y ranking y fichas con las plazas que reparte cada torneo o ranking. Se filtra por federación, tipo de proceso, texto y procesos abiertos a España. Preolímpicos, qualifiers, cuotas por deporte.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1030);--ink:light-dark(#11163f,#eef0ff);--mut:light-dark(#555b82,#a9afd8);--line:light-dark(#d9dcec,#2b3166);--soft:light-dark(#f1f2fa,#151a45);--blue:light-dark(#2336c4,#8b9bff);--onblue:light-dark(#fff,#0c1030);--or:#ff8a3c;--band:#1c2a9e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1320px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,h3,p{margin:0}button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--band);color:#fff;padding-block:26px 22px}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 40px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+header p{margin-top:10px;max-width:54ch;color:#dfe3ff}
+#next{display:grid;gap:2px}
+#next b{font-size:14px;font-weight:600;color:#dfe3ff}
+#next button{display:grid;grid-template-columns:24px 104px minmax(0,1fr) auto;gap:10px;align-items:center;background:none;border:0;border-top:1px solid #4c59c4;min-height:44px;text-align:left;color:#fff;padding:4px 0;font-size:15px}
+#next button:hover{background:#2738b8}
+.pz{background:var(--or);color:#1b1204;font-weight:700;border-radius:4px;padding:1px 7px;white-space:nowrap;font-size:14px}
+@media(max-width:820px){header .w{grid-template-columns:minmax(0,1fr)}#next button{grid-template-columns:24px 88px minmax(0,1fr) auto;font-size:14px}}
+</style>
+<header><div class="w"><div><h1>Clasificación olímpica LA28</h1>
+<p id="sub"></p></div><div id="next"></div></div></header>
+<style>
+#bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+#bar .w{display:flex;flex-wrap:wrap;gap:8px 10px;padding-block:10px;align-items:center}
+#tabs{display:flex;border:2px solid var(--blue);border-radius:8px;overflow:hidden}
+#tabs button{border:0;background:none;min-height:42px;padding:0 14px;font-weight:600}
+#tabs [aria-selected=true]{background:var(--blue);color:var(--onblue)}
+#bar input,#bar select{min-height:44px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
+#q{flex:1 1 170px}#fed{flex:0 1 210px}#tip{flex:0 1 190px}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}.chk input{min-height:0!important;width:20px;height:20px;accent-color:var(--blue)}
+#key{display:flex;flex-wrap:wrap;gap:6px 22px;padding-block:14px;font-size:14px;color:var(--mut);align-items:center}
+#key span{display:flex;gap:7px;align-items:center}
+@media(max-width:700px){#bar{position:static}#tabs{width:100%}#tabs button{flex:1;padding:0 6px;font-size:15px}#fed,#tip{flex:1 1 140px}}
+.oldr{opacity:.62}
+#tabs{width:100%}#tabs button{flex:1;padding:0 6px}
+</style>
+<nav id="bar"><div class="w">
+<div id="tabs" role="tablist"><button role="tab" data-v="linea">Línea del tiempo</button><button role="tab" data-v="calendario">Calendario</button><button role="tab" data-v="fechas">Por fechas</button><button role="tab" data-v="rankings">Rankings</button><button role="tab" data-v="evento">Por evento</button><button role="tab" data-v="federaciones">Federaciones</button></div>
+<input id="q" type="search" placeholder="Buscar deporte, torneo o sede" aria-label="Buscar">
+<select id="fed" aria-label="Federación"></select>
+<select id="tip" aria-label="Tipo de proceso"><option value="">Todos los procesos</option><option value="PK">Solo los que dan plazas</option><option value="P">Torneos con plazas</option><option value="K">Rankings con plazas</option><option value="C">Fases previas</option></select>
+<label class="chk"><input type="checkbox" id="es"> Abiertos a España</label>
+<label class="chk"><input type="checkbox" id="fut"> Ocultar pasados</label>
+</div></nav>
+<div class="w">
+<div id="key"><span><i class="ev P">4+4</i> Torneo que reparte plazas</span><span><i class="ev K">8+8</i> Ranking: solo la fecha de clasificación final</span><span><i class="ev C">previo</i> Da acceso a otra fase, sin plazas directas</span><span><i class="ev P ap">2+2</i> Borde discontinuo: fecha sin cerrar</span><span>4+4 = hombres + mujeres; «mx» = mixto o abierto</span></div>
+<p id="none" hidden style="padding:40px 0">Ningún proceso coincide con esos filtros. <button id="clr" style="min-height:44px;background:none;border:0;text-decoration:underline;color:var(--blue)">Quitar filtros</button></p>
+</div>
+<style>
+.ev{font:700 13px/22px Archivo,sans-serif;font-style:normal;height:26px;border-radius:5px;padding:0 6px;border:2px solid transparent;white-space:nowrap;display:inline-block;text-align:center}
+.ev.P{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
+.ev.K{background:var(--or);color:#1b1204;border-color:var(--or);border-radius:13px}
+.ev.C{background:var(--bg);color:var(--mut);border-color:var(--mut);font-weight:500}
+.ev.ap{border-style:dashed;border-color:var(--ink)}
+.ev.old{opacity:.55}
+#tl{overflow:auto;max-height:78vh;border-block:1px solid var(--line);overscroll-behavior-x:contain}
+#tl .in{position:relative;width:max-content}
+.hd,.rw{display:flex}
+.hd{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:2px solid var(--ink)}
+.nm{position:sticky;left:0;z-index:3;width:210px;flex:none;background:var(--bg);display:flex;gap:10px;align-items:center;padding:6px 10px 6px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left;border-top:0;border-left:0}
+.nm b{display:block;font-size:15px;line-height:1.15;font-weight:600}.nm small{font-size:13px;color:var(--mut)}
+.nm .ic{color:var(--blue);width:26px;height:26px}
+.mo{width:var(--m);flex:none;font-size:13px;padding:8px 0 6px 6px;border-left:1px solid var(--line)}
+.mo.y{font-weight:800;border-left:2px solid var(--ink)}
+.tr{position:relative;border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px var(--m))}
+.tr .ev{position:absolute;overflow:hidden}
+.tr .ev:hover{filter:brightness(1.12);z-index:2}
+.now{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);z-index:2;pointer-events:none}
+.now i{position:sticky;top:34px;display:block;width:max-content;background:var(--ink);color:var(--bg);font:600 13px/20px Archivo,sans-serif;padding:0 6px;border-radius:0 4px 4px 0}
+@media(max-width:700px){.nm{width:122px;padding:6px 6px 6px 10px;gap:6px}.nm .ic{width:20px;height:20px}.nm b{font-size:13px;overflow-wrap:anywhere}}
+</style>
+<section id="linea"><div id="tl" tabindex="0" aria-label="Línea del tiempo por disciplinas"></div></section>
+<style>
+#cal{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:26px;padding-bottom:40px}
+.mh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mh h2{font-size:28px;line-height:1.1;flex:1}.mh h2::first-letter{text-transform:uppercase}
+.mh button{min-height:44px;min-width:44px;border:1px solid var(--mut);background:none;border-radius:8px;padding:0 12px}
+#g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-width:1px 0 0 1px}
+#g>span{font-size:13px;color:var(--mut);padding:4px 6px;border:1px solid var(--line);border-width:0 1px 1px 0}
+#g>button{min-height:86px;border:1px solid var(--line);border-width:0 1px 1px 0;background:none;padding:5px;text-align:left;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+#g>button:hover{background:var(--soft)}#g>button.on{box-shadow:inset 0 0 0 3px var(--blue)}
+#g>button.hoy b{background:var(--ink);color:var(--bg);border-radius:4px;padding:0 6px}
+#g .ics{display:flex;flex-wrap:wrap;gap:3px;color:var(--blue)}#g .ics .ic{width:21px;height:21px}#g .ics .c{color:var(--mut)}
+#g em{font:600 13px Archivo,sans-serif;color:var(--mut)}
+.li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:9px 0;text-align:left;align-items:start}
+.li:hover{background:var(--soft)}.li .ic{color:var(--blue)}.li b{display:block;font-weight:600;line-height:1.25;font-size:15px}.li small{font-size:13px;color:var(--mut);display:block}
+#side h3{font-size:18px;margin:0 0 6px}#side h3:not(:first-child){margin-top:24px}
+@media(max-width:820px){#cal{grid-template-columns:minmax(0,1fr)}#g>button{min-height:58px;padding:3px}#g .ics .ic{width:16px;height:16px}#g .ics .ic:nth-of-type(n+3){display:none}}
+</style>
+<section id="calendario" class="w"><div id="cal"><div><div class="mh"><h2 id="mt"></h2><button id="mp" aria-label="Mes anterior">←</button><button id="mn" aria-label="Mes siguiente">→</button><button id="mhoy">Hoy</button></div><div id="g"></div></div><div id="side" aria-live="polite"></div></div></section>
+<style>
+#fs{padding-bottom:40px}
+#fs details{border-top:2px solid var(--ink)}
+#fs summary{display:flex;gap:14px;align-items:center;min-height:62px;cursor:pointer;list-style:none;padding:8px 0}
+#fs summary::-webkit-details-marker{display:none}
+#fs summary::after{content:"+";font-size:26px;margin-left:auto;padding-inline:8px}#fs details[open]>summary::after{content:"–"}
+#fs summary .ic{width:34px;height:34px;color:var(--blue)}#fs summary b{font-size:19px;line-height:1.15;display:block}#fs summary small{color:var(--mut);font-size:14px}
+.ds{padding:4px 0 26px}.ds h3{font-size:18px;display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.ds p{font-size:15px;color:var(--mut);max-width:80ch}.ds a{color:var(--blue)}
+table{width:100%;border-collapse:collapse;margin-block:8px;font-size:15px}th{text-align:left;font-size:13px;color:var(--mut);font-weight:600}
+td,th{padding:7px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}td:nth-child(1){width:46%}td:nth-child(4){white-space:nowrap}
+td small{display:block;color:var(--mut);font-size:13px}tr.old td{opacity:.62}
+@media(max-width:600px){.st thead{display:none}.st tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.st td{border:0;padding:2px 0;width:auto!important}}
+#dl{position:fixed;inset:0;z-index:100;background:#0009;display:grid;place-items:center;padding:16px;overflow:auto}#dx{border-radius:12px;overflow:hidden;max-width:560px;width:100%;background:var(--bg);color:var(--ink);outline:0}
+#fs tbody tr{cursor:pointer}#fs tbody tr:hover td{background:var(--soft)}#fs .abre{font:inherit;font-weight:700;background:none;border:0;padding:0;min-height:32px;text-align:left;color:var(--ink);text-decoration:underline;text-decoration-color:var(--mut);text-underline-offset:3px}#ed h2{scroll-margin-top:150px}
+#dx .t{background:var(--band);color:#fff;padding:20px;display:flex;gap:14px;align-items:center}#dx .t .ic{width:44px;height:44px}#dx .t h2{font-size:22px;line-height:1.15}
+#dx .b{padding:18px 20px 20px;display:grid;gap:12px}#dx .n{font-size:32px;font-weight:800;line-height:1.1}#dx dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}dt{color:var(--mut)}dd{margin:0}
+#dx button{min-height:44px;border:0;background:var(--blue);color:var(--onblue);border-radius:8px;font-weight:600}#dx a{color:var(--blue)}
+footer{background:var(--soft);padding-block:26px 40px;font-size:15px}footer h2{font-size:20px;margin-bottom:8px}footer li{margin-bottom:6px;max-width:95ch}footer ul{padding-left:20px;margin:0}
+</style>
+<style>
+#ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:30px;padding-bottom:40px;align-items:start}
+#el{max-height:74vh;overflow:auto;border-bottom:1px solid var(--line)}#el h3{font-size:16px;padding:14px 8px 6px;position:sticky;top:0;background:var(--bg)}
+#el button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:50px;background:none;border:0;border-top:1px solid var(--line);text-align:left;padding:6px 8px}
+#el button:hover{background:var(--soft)}#el button[aria-current=true]{background:var(--blue);color:var(--onblue)}#el [aria-current=true] small,#el [aria-current=true] .ic{color:inherit}
+#el .ic{color:var(--blue)}#el b{display:block;font-size:15px;line-height:1.2;font-weight:600}#el small{font-size:13px;color:var(--mut)}#el strong{font-size:14px;white-space:nowrap}
+#ed h2{font-size:28px;line-height:1.1;margin-bottom:4px}#ed .big{display:flex;flex-wrap:wrap;gap:8px 34px;margin:18px 0 10px}#ed .big div{font-size:15px;color:var(--mut)}#ed .big b{display:block;font-size:46px;line-height:1;font-weight:800;color:var(--ink)}
+#ed .li{align-items:center}
+@media(max-width:820px){#ev{grid-template-columns:minmax(0,1fr);gap:16px}#el{max-height:44vh}}
+@media(max-width:700px){#tabs{flex-wrap:wrap}#tabs button{flex:1 1 30%;font-size:14px}}
+</style>
+<style>
+#fl{padding-bottom:40px}#fl .top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}#fl .top button{min-height:44px;border:1px solid var(--mut);border-radius:8px;background:none;padding:0 14px}
+#fl h2{font-size:24px;line-height:1.1;padding:26px 0 8px;scroll-margin-top:130px}#fl h2::first-letter{text-transform:uppercase}
+.lw{border-top:1px solid var(--line)}.lw .li{border:0}.rk{display:flex;flex-wrap:wrap;gap:2px 18px;padding:0 0 8px 36px;font-size:14px}.rk a{color:var(--blue);display:inline-flex;align-items:center;min-height:32px}
+td .rk{padding:2px 0 0}.esp{font:600 13px/18px Archivo,sans-serif;border:1px solid currentColor;border-radius:4px;padding:0 5px;white-space:nowrap}
+#hl{border-top:3px solid var(--ink);font-weight:700;padding:4px 0 10px;scroll-margin-top:150px}
+</style>
+<style>
+.ch{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 4px}.ch>span{flex:1 0 100%;font-size:14px;color:var(--mut)}
+.ch button{display:flex;align-items:center;gap:7px;min-height:38px;border:2px dashed var(--mut);border-radius:8px;background:none;padding:2px 9px;font-size:14px;text-align:left}.ch button:hover{background:var(--soft)}.ch .ic{width:19px;height:19px;color:var(--blue)}.ch b{white-space:nowrap}
+#rl{padding-bottom:40px}#rl h2{font-size:26px;line-height:1.15;max-width:32ch}#rl>p{margin:6px 0 14px;color:var(--mut);max-width:75ch}#rl tr{cursor:pointer}#rl tbody tr:hover td{background:var(--soft)}
+#rl td:nth-child(1){width:auto;white-space:nowrap;font-weight:700}#rl td:nth-child(2){white-space:nowrap;color:var(--mut)}#rl .di{display:flex;gap:10px;align-items:flex-start}#rl .di .ic{color:var(--blue)}#rl .rk{padding:0}#rl .abre{font:inherit;font-weight:700;background:none;border:0;padding:0;text-align:left;color:var(--ink)}
+</style>
+<section id="rankings" class="w"><div id="rl"></div></section>
+<section id="fechas" class="w"><div id="fl"></div></section>
+<section id="evento" class="w"><div id="ev"><div id="el" tabindex="0" aria-label="Lista de eventos"></div><div id="ed" aria-live="polite"></div></div></section>
+<section id="federaciones" class="w"><div id="fs"></div></section>
+<div id="dl" hidden><div id="dx" role="dialog" aria-modal="true" aria-label="Ficha del torneo" tabindex="-1"></div></div>
+<footer><div class="w"><h2>Fuentes y cautelas</h2><ul>
+<li>Las plazas y fechas proceden de los reglamentos de clasificación que el COI publica por deporte, consultados el 24 de diciembre de 2026. Cada ficha enlaza el suyo.</li>
+<li>Fútbol, béisbol, sóftbol, voleibol y vóley playa se han tomado de las tablas de Wikipedia. Las fechas de los preolímpicos de hockey vienen de la RFEH (diciembre de 2026), más recientes que el reglamento.</li>
+<li>Los reglamentos no coinciden en las fechas de los Juegos Panamericanos de Lima (16 de julio a 1 de agosto o 23 de julio a 8 de agosto de 2027) ni en las de los Juegos Africanos. Aquí se usan las de los documentos más recientes.</li>
+<li>«Abiertos a España» quita los procesos reservados a otros continentes. Lo que queda son vías a las que España puede optar por su continente, sin que eso signifique que ya esté inscrita o clasificada para esa fase.</li>
+<li>Cada torneo enlaza su web oficial cuando la tiene. Si aún no existe, lleva a su ficha en Wikipedia o al calendario oficial de la federación.</li>
+<li>Los enlaces de los rankings llevan a la página viva de cada federación, que se actualiza sola. Donde no hay una pública y directa se enlaza el seguimiento de Totallympics. En atletismo e hípica la lista específica de LA28 aún no está abierta, así que de momento se verá el ranking general.</li>
+<li>Los procesos que ocupan varios meses no figuran en el mes en que empiezan. En «Por fechas» y en el calendario salen como etiqueta en cada mes de su plazo. Si las fechas están cerradas, el torneo se anota cuando termina.</li>
+<li>En las clasificaciones por ranking solo figura la fecha de clasificación final. Las pruebas que únicamente suman puntos no aparecen, y la ficha indica desde cuándo se puntúa.</li>
+<li>«Parte de» indica que el reglamento da una cifra conjunta para varias sedes o torneos. Las plazas de país anfitrión y de universalidad figuran en cada ficha, puesto que no dependen de una competición.</li>
+</ul></div></footer>
+<script>
+{
+// ---------- iconos propios (24x24) ----------
+const I={ATH:'<circle cx="15" cy="4" r="2"/><path d="M6 10l4-3 4 2 2 4 3 1M12 9l-2 5 4 3v5M10 14l-3 4H3"/>',ARC:'<path d="M7 3c8 3 8 15 0 18M7 3v18M3 12h18M18 9l3 3-3 3"/>',BDM:'<path d="M9 15L5 5l5 2 2-4 2 4 5-2-4 10z"/><path d="M9 15a3 3 0 006 0"/>',BSB:'<circle cx="12" cy="12" r="9"/><path d="M6 5c4 4 4 10 0 14M18 5c-4 4-4 10 0 14"/>',SBL:'<path d="M4 20l3-3M7 17L17 5l3 3L8 18z"/><circle cx="6" cy="7" r="3"/>',BKB:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.500c4 4 4 9 0 13M18 5.500c-4 4-4 9 0 13"/>',BK3:'<path d="M4 3h16v9H4zM8 12h8M9 12l1 7h4l1-7M9 7h6v5"/>',BOX:'<path d="M6 13V8a5 5 0 015-5h3a5 5 0 015 5v4a4 4 0 01-3 4H8a3 3 0 010-6h4M8 16v5h8v-5"/>',CRT:'<path d="M14 3l5 5-9 9-4-4zM7 16l-4 5"/><circle cx="19" cy="18" r="2.500"/>',PSP:'<path d="M2 15c5 4 15 4 20 0-6-2-14-2-20 0zM5 4l12 9M3 6l4-4M15 15l4-4"/>',PSL:'<path d="M2 18c3-2 4 2 7 0s4 2 7 0 4 2 6 0M7 2v10M17 2v10M9 13l7-2-2-3"/>',CRD:'<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h6l2 8M10 8l3 8H6M16 8l-1-3h3"/>',CTR:'<ellipse cx="12" cy="12" rx="10" ry="6"/><ellipse cx="12" cy="12" rx="5" ry="2"/><path d="M12 14v4"/>',MTB:'<path d="M2 20l7-13 4 7 3-4 6 10z"/><circle cx="17" cy="5" r="2"/>',BMX:'<circle cx="6" cy="17" r="3.500"/><circle cx="18" cy="17" r="3.500"/><path d="M6 17l5-6h5l2 6M11 11l2 6M16 11V6h-3"/>',BMF:'<path d="M2 21c8 0 10-4 11-11h9"/><circle cx="6" cy="8" r="2.500"/><circle cx="13" cy="4" r="2.500"/><path d="M6 8l4-4"/>',EQU:'<path d="M6 21c0-6 3-7 3-11L6 12 4 9l6-5 1-2 2 2c5 2 6 8 6 17"/><path d="M12 8h.01"/>',FEN:'<path d="M4 4l14 14M20 4L6 18M3 17l4 4M21 17l-4 4"/>',FBL:'<circle cx="12" cy="12" r="9"/><path d="M12 8l4 3-1.500 5h-5L8 11zM12 3v5M20 10l-4 1M17 19l-2.500-3M7 19l2.500-3M4 10l4 1"/>',FFB:'<path d="M4 20C2 10 10 2 20 4c2 10-6 18-16 16z"/><path d="M9 15l6-6M10 11l3 3M12 9l3 3"/>',GLF:'<path d="M9 21V3l9 4-9 4M4 21h14"/>',GAR:'<path d="M7 2v9M17 2v9"/><circle cx="7" cy="14" r="3"/><circle cx="17" cy="14" r="3"/>',GRY:'<path d="M4 21L9 9M9 9c4-6 6 4 9-1s-6-7-3-5 8 6 4 10-7 1-6 5"/>',GTR:'<path d="M2 17h20M5 17v4M19 17v4"/><circle cx="12" cy="4" r="2"/><path d="M12 6v5M8 6l4 2 4-2M9 14l3-3 3 3"/>',HBL:'<circle cx="15" cy="7" r="5"/><path d="M11 5c3 1 6 3 7 6M4 21c0-5 2-8 6-10"/>',HOC:'<path d="M16 2L8 17c-1 3-5 3-5 0"/><circle cx="17" cy="18" r="2.500"/>',JUD:'<path d="M5 4l7 8 7-8M3 13h18v3H3zM10 16l-2 6M14 16l2 6"/>',LAC:'<path d="M3 21l9-9M12 12c-2-5 2-10 8-9 1 6-4 11-8 9zM14 9l4-4M16 11l3-3"/>',MPN:'<circle cx="12" cy="5" r="3"/><circle cx="5" cy="10" r="3"/><circle cx="19" cy="10" r="3"/><circle cx="8" cy="18" r="3"/><circle cx="16" cy="18" r="3"/>',ROW:'<path d="M2 16h20c-3 4-17 4-20 0zM12 16L4 5M12 16l8-11M3 7l3-3M18 4l3 3"/>',RCB:'<path d="M2 14h20c-3 3-17 3-20 0zM2 20c3-2 5 2 8 0s5 2 8 0"/><circle cx="18" cy="5" r="3"/>',RU7:'<ellipse cx="12" cy="12" rx="10" ry="6.500" transform="rotate(-35 12 12)"/><path d="M8 15l8-6M10 11l2 3M12.500 9.500l2 3"/>',SAL:'<path d="M11 2v15H3zM14 6v11h6zM3 20h18"/>',SHO:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>',SKB:'<path d="M2 8c2 3 3 3 5 3h10c2 0 3 0 5-3"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M7 11v3M17 11v3"/>',CLB:'<path d="M5 22L9 2h12M9 14h3M8 19h3"/><circle cx="15" cy="7" r="2"/><path d="M15 9l-4 3M15 9l1 6 3 4M16 15l-4 4"/>',SQU:'<ellipse cx="9" cy="8" rx="5" ry="6"/><path d="M12 13l6 8M5 6h8M5 10h8M9 2v12"/><circle cx="19" cy="6" r="2"/>',SRF:'<path d="M2 19c6 0 5-13 13-13 4 0 6 4 4 6-1-2-5-2-5 1 0 4 4 6 8 6"/>',TTE:'<circle cx="9" cy="9" r="6"/><path d="M13 13l6 7M5 13.500l8-8"/><circle cx="19" cy="7" r="2"/>',TKW:'<circle cx="8" cy="4" r="2"/><path d="M8 7l1 6 11-7M9 13l-3 8M8 8l-4 4"/>',TEN:'<circle cx="12" cy="12" r="9"/><path d="M4 7c5 1 8 5 7 14M20 17c-5-1-8-5-7-14"/>',TRI:'<path d="M2 6c3-2 4 2 7 0s4 2 7 0M5 21l3-6 4 2 2 4"/><circle cx="18" cy="15" r="4"/><circle cx="10" cy="12" r="1.500"/>',VVO:'<circle cx="12" cy="12" r="9"/><path d="M12 12c0-4 2-7 6-7M12 12c-4-1-7-4-7-6M12 12c3 2 4 6 2 9M12 12c4-1 7 0 9 2M12 12c-2 4-5 5-8 4"/>',VBV:'<circle cx="8" cy="8" r="5"/><path d="M8 8c0-3 2-4 4-4M8 8c2 1 3 3 2 5M8 8c-2 0-4-1-5-2M14 21V9h8M14 13h8M18 9v8M2 21h20"/>',WLF:'<path d="M2 12h20M5 6v12M8 8v8M19 6v12M16 8v8"/>',WRE:'<circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><path d="M4 20l2-9 6 2 6-2 2 9M12 13l-3 4M12 13l3 4"/>',SWM:'<circle cx="17" cy="8" r="2"/><path d="M4 12l6-5 5 6M2 17c3-2 4 2 7 0s4 2 7 0 4 2 6 0"/>',OWS:'<path d="M2 12c3-2 4 2 7 0s4 2 7 0 4 2 6 0M2 18c3-2 4 2 7 0s4 2 7 0 4 2 6 0"/><circle cx="12" cy="5" r="3"/>',DIV:'<circle cx="13" cy="12" r="2"/><path d="M13 14v3M13 10L9 4 5 3M2 3h3M3 20c3-2 5 2 8 0s5 2 9 0"/>',SWA:'<path d="M8 14V4l-3 3M16 14V4l3 3M2 17c3-2 4 2 7 0s4 2 7 0 4 2 6 0"/>',WPO:'<circle cx="16" cy="6" r="4"/><path d="M5 14c0-4 3-5 7-5M2 18c3-2 4 2 7 0s4 2 7 0 4 2 6 0"/>'};
+// ---------- federaciones y disciplinas: código|fed|nombre|unidad|anfitrión|universalidad|total ----------
+const F={AQUA:'World Aquatics',WAA:'World Archery',WA:'World Athletics',BWF:'Federación Mundial de Bádminton',WBSC:'Confederación Mundial de Béisbol y Sóftbol',FIBA:'Federación Internacional de Baloncesto',WB:'World Boxing',ICC:'Consejo Internacional de Críquet',PWW:'Paddle Worldwide (piragüismo)',UCI:'Unión Ciclista Internacional',FEI:'Federación Ecuestre Internacional',FIE:'Federación Internacional de Esgrima',FIFA:'Federación Internacional de Fútbol',IFAF:'Federación Internacional de Fútbol Americano',IGF:'Federación Internacional de Golf',FIG:'Federación Internacional de Gimnasia',IHF:'Federación Internacional de Balonmano',FIH:'Federación Internacional de Hockey',IJF:'Federación Internacional de Judo',WL:'World Lacrosse',UIPM:'Unión Internacional de Pentatlón Moderno',WR:'World Rowing',WRU:'World Rugby',WS:'World Sailing',ISSF:'Federación Internacional de Tiro',WSK:'World Skate',WC:'World Climbing',WSQ:'World Squash',ISA:'Asociación Internacional de Surf',ITTF:'Federación Internacional de Tenis de Mesa',WT:'World Taekwondo',ITF:'World Tennis',WTRI:'World Triathlon',FIVB:'Federación Internacional de Voleibol',IWF:'Federación Internacional de Halterofilia',UWW:'United World Wrestling'};
+const D=`SWM|AQUA|Natación|atletas||Incluidas en el total|830 atletas
+OWS|AQUA|Aguas abiertas|atletas|1+1, dentro del clasificatorio 2028||22+22
+DIV|AQUA|Saltos|atletas|8 (un equipo por prueba sincronizada)||
+SWA|AQUA|Natación artística|equipos|1 equipo y 1 dúo||10 equipos y 18 dúos
+WPO|AQUA|Waterpolo|equipos|1+1||12+12 equipos
+ARC|WAA|Tiro con arco|atletas|3+3 en recurvo y 1 equipo mixto de compuesto|2+2|64+64
+ATH|WA|Atletismo|atletas|Incluidas en el total|Incluidas en el total|905+905
+BDM|BWF|Bádminton|atletas|1+1|2+2|
+BKB|FIBA|Baloncesto|equipos|1+1||12+12 equipos
+BK3|FIBA|Baloncesto 3x3|equipos|1+1||12+12 equipos
+HBL|IHF|Balonmano|equipos|1+1||12+12 equipos
+BSB|WBSC|Béisbol|equipos|1||6 equipos
+SBL|WBSC|Sóftbol|equipos|1||6 equipos
+BOX|WB|Boxeo|atletas|Hasta 3+3|4+4|
+CRD|UCI|Ciclismo en ruta|atletas|2+2|2+2|90+90
+CTR|UCI|Ciclismo en pista|atletas|No hay||95+95
+MTB|UCI|Mountain bike|atletas|1+1|1+1|36+36
+BMX|UCI|BMX racing|atletas|1+1|1+1|24+24
+BMF|UCI|BMX freestyle|atletas|1+1||12+12
+CRT|ICC|Críquet|equipos|1+1||6+6 equipos
+CLB|WC|Escalada|atletas|1+1 por prueba|1+1 por prueba|
+FEN|FIE|Esgrima|atletas|6|1+1|
+EDR|FEI|Hípica, doma|plazas|1 equipo||60 binomios (15 equipos y 15 individuales)
+EEV|FEI|Hípica, concurso completo|plazas|1 equipo||16 equipos y 17 individuales
+EJP|FEI|Hípica, saltos|plazas|1 equipo||20 equipos y 15 individuales
+FBL|FIFA|Fútbol|equipos|1+1||12+16 equipos
+FFB|IFAF|Flag football|equipos|1+1||6+6 equipos
+GAR|FIG|Gimnasia artística|atletas|1+1|1+1|96+96
+GRY|FIG|Gimnasia rítmica|plazas|1 individual y 1 conjunto|1 individual|24 individuales y 14 conjuntos
+GTR|FIG|Trampolín|atletas|1+1|1|
+GLF|IGF|Golf|atletas|1+1||60+60
+WLF|IWF|Halterofilia|atletas|3+3|3+3|60+60
+HOC|FIH|Hockey|equipos|1+1||12+12 equipos
+JUD|IJF|Judo|atletas|7+7|10|372 atletas
+LAC|WL|Lacrosse|equipos|1+1||6+6 equipos
+WRE|UWW|Lucha|atletas|No hay|Solo por reasignación|192+96
+MPN|UIPM|Pentatlón moderno|atletas|1+1|2+2|32+32
+PSP|PWW|Piragüismo esprint|atletas|2+2|2, compartidas con eslalon|117+117
+PSL|PWW|Piragüismo eslalon|atletas|1+1|2, compartidas con esprint|41+41
+ROW|WR|Remo|atletas|1+1|2+2|219+219
+RCB|WR|Remo costero|atletas|1+1|1+1|32+32
+RU7|WRU|Rugby a siete|equipos|1+1||12+12 equipos
+SKB|WSK|Skateboarding|atletas|1 por prueba si no hay clasificado|1+1 por prueba|
+SQU|WSQ|Squash|atletas|1+1|1+1|16+16
+SRF|ISA|Surf|atletas|1+1|1+1|24+24
+TKW|WT|Taekwondo|atletas|Hasta 2+2|4|64+64
+TEN|ITF|Tenis|atletas|1+1 en individuales|1+1|64+64 en individuales
+TTE|ITTF|Tenis de mesa|atletas|1 equipo mixto, 1 pareja por prueba y 2+2 individuales|1+1|86+86
+SHO|ISSF|Tiro olímpico|atletas|6+6|6+6|170+170
+TRI|WTRI|Triatlón|atletas|2+2|2+2|55+55
+SAL|WS|Vela|barcos|1 por prueba|2+2 en dinghy|
+VVO|FIVB|Voleibol|equipos|1+1||12+12 equipos
+VBV|FIVB|Vóley playa|parejas|1+1||24+24 parejas`.split('\n').map(l=>{const[c,f,n,u,h,v,t]=l.split('|');return{c,f,n,u,h,v,t}});
+const PDF={EDR:'EQU-DRS',EEV:'EQU-EVE',EJP:'EQU-JPG',SBL:'BSB',CLB:'CLB-Boulder'},ICO={EDR:'EQU',EEV:'EQU',EJP:'EQU'};
+// ---------- procesos: disc|nombre|inicio|fin|sede|H|M|mixto|tipo|nota|unidad  («~» = fecha aproximada; «/» = parte de un bloque) ----------
+const PA='23 de julio a 8 de agosto según los reglamentos más recientes.';
+const E=`SWM|Copa del Mundo 2027, pruebas nuevas de 50 m|~2027-10-01|~2027-10-31|Tres sedes por anunciar|18|18||P|6 plazas en cada una de las tres pruebas nuevas por sexo (50 espalda, braza y mariposa).
+SWM|Cierre del plazo de mínimas A y B|2028-06-18|2028-06-18|||||K|Desde el 1 de marzo de 2027. La mínima A da plaza directa y la B depende de invitación. No hay cifra fija por vía; el tope es de 830 nadadores.||2027-03-01
+OWS|Mundial de Budapest, 10 km|2027-07-03|2027-07-08|Budapest, Hungría|3|3||P|
+OWS|Ranking mundial de aguas abiertas|2028-02-01|2028-02-01||1|1||K|
+OWS|Clasificatorio olímpico 2028|~2028-03-01|~2028-05-31|Por anunciar|18|18||P|Incluye hasta 5 plazas continentales y la del país anfitrión.
+DIV|Mundial de Budapest, saltos|2027-06-26|2027-07-04|Budapest, Hungría|16|16||P|Hasta 8 por prueba individual (3 m y 10 m).
+DIV|Competiciones continentales|~2027-07-05|~2027-12-31|Varias|10|10||P|Hasta 5 por prueba individual, una por continente.
+DIV|Copa del Mundo 2028, paradas 1 y 2|~2028-02-01|~2028-05-31|Por anunciar|14|14||P|7 equipos por prueba sincronizada, más las individuales que queden libres.|equipos
+SWA|Mundial de Budapest, equipos|2027-07-10|2027-07-17|Budapest, Hungría|||3|P|
+SWA|Mundial de Budapest, dúos|2027-07-10|2027-07-17|Budapest, Hungría||5||P||dúos
+SWA|Juegos Europeos, equipos|2027-06-22|2027-06-26|Estambul, Turquía|||1|P|Plaza de Europa, salvo que un equipo europeo ya se clasifique en el Mundial.
+SWA|Continentales de África, Asia y Oceanía|~2027-01-15|~2027-12-31|Por confirmar|||3|P|Hasta un equipo por continente, si no se ha clasificado en el Mundial.
+SWA|Superfinal de la Copa del Mundo, equipos|2028-06-16|2028-06-18|Canadá|||2|P|Dos plazas como mínimo. Crecen con las continentales que no se usen, hasta completar 10 equipos. Según Wikipedia.
+SWA|Superfinal de la Copa del Mundo, dúos|2028-06-16|2028-06-18|Canadá||3||P|Otros 10 dúos entran con los equipos clasificados.|dúos
+WPO|Copa del Mundo de waterpolo|2027-02-24|2027-02-28|Atenas, Grecia|1|1||P|
+WPO|Mundial de Budapest, waterpolo|2027-06-26|2027-07-09|Budapest, Hungría|2|2||P|
+WPO|Juegos Panamericanos|2027-07-23|2027-08-08|Lima, Perú|1|1||P|Plaza de América.
+WPO|Campeonato asiático|2027-11-01|2027-11-10|Wuhan, China|1|1||P|Plaza de Asia. Según Wikipedia.
+WPO|Clasificatorio de Oceanía|~2027-12-01|~2027-12-31|Por confirmar|1|1||P|Plaza de Oceanía. Solo hay mes para el femenino.
+WPO|Clasificatorio africano|~2027-07-10|~2028-01-31|Por confirmar|1|1||P|Plaza de África.
+WPO|Europeo femenino|~2028-01-01|~2028-02-15|Eindhoven, Países Bajos||1||P|Plaza de Europa. Según Wikipedia.
+WPO|Europeo masculino|~2028-01-01|~2028-02-15|Por confirmar|1|||P|Plaza de Europa.
+WPO|World Qualifier femenino|2028-04-03|2028-04-09|Por confirmar||3||P|
+WPO|World Qualifier masculino|2028-04-17|2028-04-23|Por confirmar|3|||P|
+ARC|Juegos Asiáticos|2026-09-25|2026-10-03|Nagoya, Japón|/16|/16||P|Bloque de cinco juegos continentales: 5 de equipo mixto recurvo, 5 de mixto compuesto y 6 individuales por sexo.
+ARC|Juegos Europeos|2027-06-16|2027-06-27|Estambul, Turquía|/16|/16||P|Parte del bloque de juegos continentales.
+ARC|Juegos Panamericanos|2027-07-23|2027-08-08|Lima, Perú|/16|/16||P|Parte del bloque de juegos continentales.
+ARC|Juegos del Pacífico|2027-07-24|2027-08-07|Tahití|/16|/16||P|Parte del bloque de juegos continentales.
+ARC|Juegos Africanos|2027-08-27|2027-09-10|El Cairo, Egipto|/16|/16||P|Parte del bloque de juegos continentales.
+ARC|Mundial de tiro con arco|2027-09-20|2027-09-27|Medellín, Colombia|15|15||P|9 por equipos recurvo, 3 individuales y 3 de mixto compuesto.
+ARC|Campeonatos continentales por equipos|~2027-11-01|~2028-06-15|Hangzhou (Asia), Nottingham (Europa) y otras|9|9||P|3 equipos de recurvo por sexo. Asia, en noviembre de 2027; Europa, prevista para mayo o junio de 2028.
+ARC|Torneos clasificatorios continentales|~2027-11-01|~2028-06-15|Varias|10|10||P|
+ARC|Ranking mundial de compuesto mixto|~2028-06-01|~2028-06-15||2|2||K|
+ARC|Clasificatorio olímpico final|~2028-06-01|~2028-06-20|Por anunciar|6|6||P|3 por equipos, 2 individuales y 1 de mixto compuesto.
+ATH|Maratón: cierre de mínimas y ranking|2028-04-30|2028-04-30||70|70||K|El 19 de marzo de 2028 hay un primer corte de clasificados.||2026-11-01
+ATH|10 000 m, combinadas y marcha: cierre|2028-06-18|2028-06-18||99|99||K|27 en 10 000 m, 24 en combinadas y 48 en marcha.||2026-12-19
+ATH|Relevos: cierre|2028-06-18|2028-06-18||32|32|32|K|16 equipos en cada una de las seis pruebas de relevos.|equipos|2026-12-19
+ATH|Resto de pruebas individuales: cierre|2028-06-18|2028-06-18||639|639||K|Suma de las plazas por prueba; un atleta puede ocupar más de una. En torno al 40 % por mínima y el 60 % por ranking.||2027-06-19
+BDM|Ranking olímpico, individuales|2028-05-02|2028-05-02||35|35||K|Puntúan los torneos del 3 de mayo de 2027 al 30 de abril de 2028.||2027-05-03
+BDM|Ranking olímpico, dobles|2028-05-02|2028-05-02||16|16|16|K||parejas|2027-05-03
+BKB|Mundial femenino|2026-09-04|2026-09-13|Berlín, Alemania||1||P|Plaza para la campeona.
+BKB|Preclasificatorio olímpico femenino|2026-08-17|2026-08-23|Guadalajara, México||||C|Da 1 plaza para el preolímpico femenino.
+BKB|EuroBasket femenino|2027-06-16|2027-06-27|Bélgica, Finlandia, Suecia y Lituania||||C|Da acceso al preolímpico (cupo europeo de 6).
+BKB|AmeriCup femenina|2027-07-03|2027-07-11|Por confirmar||||C|Da acceso al preolímpico (cupo americano de 4).
+BKB|Copa Asia femenina|2027-07-11|2027-07-18|Por confirmar||||C|Da acceso al preolímpico (cupo de Asia y Oceanía de 4).
+BKB|AfroBasket femenino|2027-07-23|2027-08-01|Por confirmar||||C|Da acceso al preolímpico (cupo africano de 2).
+BKB|Preclasificatorios olímpicos masculinos|2027-08-14|2027-08-22|Varias||||C|Dan 5 plazas para el preolímpico masculino.
+BKB|Mundial masculino|2027-08-27|2027-09-12|Catar|7|||P|
+BKB|Preolímpicos femeninos|2028-02-10|2028-02-13|Cuatro sedes por anunciar||10||P|16 selecciones en cuatro grupos.
+BKB|Preolímpicos masculinos|2028-06-26|2028-07-02|Cuatro torneos, sedes por anunciar|4|||P|24 selecciones en cuatro grupos de seis.
+BK3|Ranking por países|2027-12-01|2027-12-01||5|5||K|
+BK3|Preolímpico 1|~2028-02-01|~2028-04-30|Por anunciar|2|2||P|
+BK3|Preolímpico 2|~2028-02-01|~2028-04-30|Por anunciar|2|2||P|
+BK3|Olympic Q-Series Tokio|2028-05-04|2028-05-07|Tokio, Japón|1|1||P|
+BK3|Olympic Q-Series Shanghái|2028-05-11|2028-05-14|Shanghái, China|1|1||P|
+HBL|Europeo femenino|2026-12-03|2026-12-20|Polonia, Rumanía, Chequia, Eslovaquia y Turquía||1||P|Plaza continental europea.
+HBL|Mundial masculino|2027-01-13|2027-01-31|Alemania|1|||P|
+HBL|Juegos Panamericanos|2027-07-23|2027-08-08|Lima, Perú|1|1||P|Plaza continental americana. El reglamento de balonmano da del 16 de julio al 1 de agosto.
+HBL|Clasificatorio asiático masculino|2027-11-01|2027-11-10|Amán, Jordania|1|||P|Según Wikipedia.
+HBL|Clasificatorio asiático femenino|~2027-09-01|~2028-01-31|Por confirmar||1||P|
+HBL|Mundial femenino|2027-12-01|2027-12-19|Hungría||1||P|
+HBL|Europeo masculino|2028-01-13|2028-01-30|España, Portugal y Suiza|1|||P|Plaza continental europea.
+HBL|Campeonato africano masculino|~2028-01-01|~2028-01-31|Egipto|1|||P|
+HBL|Clasificatorio africano femenino|~2027-09-01|~2028-01-31|Por confirmar||1||P|
+HBL|Preolímpicos femeninos|2028-02-28|2028-03-05|Tres sedes por anunciar||6||P|Dos plazas en cada uno de los tres torneos.
+HBL|Preolímpicos masculinos|2028-04-03|2028-04-09|Tres sedes por anunciar|6|||P|Dos plazas en cada uno de los tres torneos.
+BSB|Clásico Mundial|2026-03-05|2026-03-17|Final en Miami, EE. UU.|2|||P|República Dominicana y Venezuela.
+BSB|Premier12|2027-11-08|2027-11-21|Final en Tokio, Japón|2|||P|1 para Asia y 1 para Europa y Oceanía.
+BSB|Clasificatorio final|~2028-03-01|~2028-03-31|Por anunciar|1|||P|
+SBL|Copa del Mundo femenina, fase final|2027-04-05|2027-04-11|Redcliffe, Australia||1||P|
+SBL|Clasificatorio de América|2027-08-31|2027-09-04|México||1||P|
+SBL|Clasificatorio de Asia y Oceanía|2027-09-10|2027-09-15|Shaoxing, China||1||P|
+SBL|Clasificatorio de África y Europa|2027-09-28|2027-10-03|Barcelona, España||1||P|
+SBL|Clasificatorio final|~2028-01-15|~2028-03-31|Por anunciar||1||P|No más tarde de marzo de 2028.
+BOX|Mundial de boxeo|2027-04-10|2027-04-26|Astaná, Kazajistán|22|22||P|
+BOX|Juegos Europeos|2027-06-16|2027-06-27|Estambul, Turquía|14|14||P|
+BOX|Clasificatorio africano|2027-08-13|2027-08-22|Acra, Ghana|7|7||P|
+BOX|Clasificatorio asiático|2027-09-10|2027-09-19|Guiyang, China|14|14||P|
+BOX|Clasificatorio de Oceanía|2027-10-22|2027-10-30|Apia, Samoa|7|7||P|
+BOX|Clasificatorio panamericano|2027-11-05|2027-11-17|Ontario (California), EE. UU.|14|14||P|
+BOX|Primer clasificatorio mundial|2028-03-05|2028-03-21|Roma, Italia|24|22||P|
+BOX|Segundo clasificatorio mundial|2028-05-11|2028-05-25|Budapest, Hungría|18|20||P|Entre 14 y 18 hombres y entre 16 y 20 mujeres, según las plazas del anfitrión.
+CRD|Mundial de ruta|2027-08-24|2027-09-05|Alta Saboya, Francia|2|2||P|Además, 10+10 puestos de salida en la contrarreloj.
+CRD|Campeonatos continentales (África, América, Asia)|~2027-01-15|~2027-12-31|Por confirmar|6|6||P|2 por continente y sexo.
+CRD|Ranking mundial por naciones|2027-10-19|2027-10-19||78|78||K|Además, 25+25 puestos de salida en la contrarreloj.||2026-10-20
+CTR|Ranking olímpico de pista|2028-04-11|2028-04-11||95|95||K|24 en velocidad por equipos, 14 en velocidad y keirin, 32 en persecución, 12 en madison y 13 en omnium.||2026-10-14
+MTB|Campeonatos continentales (África, América, Asia)|~2027-01-15|~2027-12-31|Por confirmar|3|3||P|
+MTB|Mundial de Alta Saboya|2027-08-24|2027-09-05|Alta Saboya, Francia|4|4||P|2 por la prueba élite y 2 por la sub-23.
+MTB|Ranking olímpico|2028-05-30|2028-05-30||27|27||K|||2026-04-27
+BMX|Campeonato panamericano|2027-05-20|2027-05-20|Ecuador|1|1||P|Fecha del reglamento de diciembre de 2025.
+BMX|Campeonato asiático|2027-07-16|2027-07-16|Filipinas|1|1||P|Fecha del reglamento de diciembre de 2025.
+BMX|Mundial 2027|2027-08-24|2027-09-05|Alta Saboya, Francia|1|1||P|
+BMX|Campeonato africano|2027-11-04|2027-11-05|Zimbabue|1|1||P|Fecha del reglamento de diciembre de 2025.
+BMX|Mundial 2028|2028-05-21|2028-05-27|Houston, EE. UU.|1|1||P|
+BMX|Ranking olímpico|2028-05-30|2028-05-30||17|17||K|||2026-08-04
+BMF|Mundial de ciclismo urbano|~2026-11-03|~2026-12-15|Riad, Arabia Saudí|2|2||P|
+BMF|Mundial de Alta Saboya|2027-08-24|2027-09-05|Alta Saboya, Francia|3|3||P|
+BMF|Olympic Q-Series Tokio|2028-05-04|2028-05-07|Tokio, Japón|/6|/6||P|Las 6+6 plazas salen de la clasificación conjunta de las tres sedes.
+BMF|Olympic Q-Series Shanghái|2028-05-11|2028-05-14|Shanghái, China|/6|/6||P|Clasificación conjunta de las tres sedes.
+BMF|Olympic Q-Series Montreal|2028-06-01|2028-06-04|Montreal, Canadá|/6|/6||P|Clasificación conjunta de las tres sedes.
+CRT|Mundial T20 femenino|2026-06-12|2026-07-05|Inglaterra||4||P|Mejor selección de cada continente.
+CRT|Cierre del ranking T20 masculino|2026-12-31|2026-12-31||4|||K|Mejor selección de cada continente. Reparte también el acceso al preolímpico.
+CRT|Cierre del ranking T20 femenino|2027-03-01|2027-03-01|||||C|Decide quién juega el preolímpico femenino.
+CRT|Preolímpico masculino|2028-02-05|2028-02-13|Bangladés|1|||P|
+CRT|Preolímpico femenino|2028-02-26|2028-03-05|Estados Unidos||1||P|
+CLB|Juegos Europeos|2027-06-24|2027-06-27|Estambul, Turquía|3|3||P|1+1 en bloque, en dificultad y en velocidad.
+CLB|Juegos Panamericanos|2027-07-24|2027-07-27|Lima, Perú|3|3||P|1+1 en bloque, en dificultad y en velocidad.
+CLB|Mundial de escalada|~2027-08-01|~2027-08-31|Brno, Chequia|3|3||P|1+1 por prueba.
+CLB|Clasificatorios de África, Asia y Oceanía|~2027-09-01|~2027-12-31|Por confirmar|9|9||P|1+1 por prueba y continente.
+CLB|Olympic Q-Series Tokio|2028-05-04|2028-05-07|Tokio, Japón|/14|/14||P|Clasificación conjunta de las tres sedes: 4 en bloque, 4 en dificultad y 6 en velocidad.
+CLB|Olympic Q-Series Shanghái|2028-05-11|2028-05-14|Shanghái, China|/14|/14||P|Clasificación conjunta de las tres sedes.
+CLB|Olympic Q-Series Orlando|2028-06-08|2028-06-11|Orlando, EE. UU.|/14|/14||P|Clasificación conjunta de las tres sedes.
+FEN|Ranking FIE, equipos|2028-04-01|2028-04-01||72|72||K|8 equipos de tres en cada una de las seis pruebas.||2027-04-01
+FEN|Ranking FIE, individuales|2028-04-01|2028-04-01||/30|/30||K|60 plazas individuales entre ranking y torneos zonales.||2027-04-01
+FEN|Torneos zonales|2028-04-12|2028-04-30|Por confirmar|/30|/30||P|60 plazas individuales entre ranking y torneos zonales.
+EDR|Mundial de doma|2026-08-11|2026-08-23|Aquisgrán, Alemania|||8|P|6 por clasificación y 1 para cada uno de los grupos F y G.|equipos
+EDR|Europeo de doma|2027-08-17|2027-08-22|Randbøl, Dinamarca|||3|P|Grupos A y B.|equipos
+EDR|Juegos Panamericanos, equipos|2027-07-23|2027-08-08|Lima, Perú|||2|P|Grupos D y E.|equipos
+EDR|Juegos Panamericanos, individual|2027-07-23|2027-08-08|Lima, Perú|||2|P||individuales
+EDR|Clasificatorio del grupo C|~2027-04-01|~2027-12-31|Por confirmar|||1|P||equipos
+EDR|Ranking olímpico de doma|2027-12-31|2027-12-31||||13|K|10 por grupos, 2 de D y E, y 1 por clasificación general.|individuales|2027-01-01
+EEV|Mundial de completo|2026-08-12|2026-08-16|Aquisgrán, Alemania|||7|P||equipos
+EEV|Europeo de completo|2027-09-14|2027-09-19|Avenches, Suiza|||2|P||equipos
+EEV|Juegos Panamericanos|2027-07-23|2027-08-08|Lima, Perú|||2|P||equipos
+EEV|Clasificatorio del grupo C|~2027-04-01|~2027-12-31|Por confirmar|||1|P||equipos
+EEV|Clasificatorio de los grupos F y G|~2027-04-01|~2027-12-31|Por confirmar|||2|P||equipos
+EEV|Copa de Naciones 2027, clasificación final|2027-10-07|2027-10-10|Final de la serie|||1|P|Fecha de la final según Totallympics.|equipos
+EEV|Ranking olímpico de completo|2027-12-31|2027-12-31||||17|K|14 por grupos y 3 por clasificación general.|individuales|2027-01-01
+EJP|Mundial de saltos|2026-08-11|2026-08-23|Aquisgrán, Alemania|||7|P||equipos
+EJP|Europeo de saltos|2027-08-11|2027-08-15|Waregem, Bélgica|||3|P||equipos
+EJP|Juegos Panamericanos, equipos|2027-07-23|2027-08-08|Lima, Perú|||3|P||equipos
+EJP|Juegos Panamericanos, individual|2027-07-23|2027-08-08|Lima, Perú|||3|P||individuales
+EJP|Clasificatorios de los grupos C, F y G|~2027-04-01|~2027-12-31|Por confirmar|||6|P|2 equipos por grupo.|equipos
+EJP|Ranking olímpico de saltos|2027-12-31|2027-12-31||||12|K|10 por grupos, 1 de D y E, y 1 por clasificación general.|individuales|2027-01-01
+FBL|Copa América femenina|2025-07-11|2025-08-02|Ecuador||2||P|Brasil y Colombia.
+FBL|Sub-20 de Concacaf|2026-07-25|2026-08-09|México|1|||P|México.
+FBL|Campeonato femenino de Concacaf|2026-11-27|2026-12-05|Estados Unidos||3||P|Canadá, Jamaica y México.
+FBL|Liga de Naciones femenina de la UEFA|2027-02-25|2027-06-15|Varias||4||P|Las cuatro mejores de la Liga A con opción olímpica.
+FBL|Preolímpico de Conmebol|2027-06-05|2027-06-27|Ecuador|2|||P|
+FBL|Europeo sub-21|2027-06-17|2027-07-04|Albania y Serbia|3|||P|
+FBL|Copa África sub-23|2027-11-19|2027-12-04|Egipto|2|||P|
+FBL|Preolímpico africano femenino, ronda final|2027-11-23|2027-12-04|Varias||2||P|Ronda anterior, del 4 al 12 de octubre de 2027.
+FBL|Preolímpico de Oceanía masculino|~2027-01-15|~2027-12-31|Papúa Nueva Guinea|1|||P|
+FBL|Preolímpico de Oceanía femenino|~2027-06-01|~2028-04-30|Por confirmar||1||P|
+FBL|Copa Asia sub-23|2028-01-04|2028-01-22|Japón|2|||P|
+FBL|Preolímpico asiático femenino|2027-04-19|2028-03-04|Varias||2||P|El tercero juega la repesca con Conmebol.
+FBL|Repesca Asia y Conmebol|~2028-04-01|~2028-04-30|Por confirmar||1||P|
+FFB|Mundial de flag football|2026-08-13|2026-08-16|Düsseldorf, Alemania|2|2||P|
+FFB|Campeonatos continentales|~2027-04-01|~2027-09-15|Por confirmar||||C|Dan acceso a las Q-Series: 2 selecciones por continente y sexo.
+FFB|Olympic Q-Series Montreal|2028-06-01|2028-06-04|Montreal, Canadá|/3|/3||P|Las 3+3 plazas salen del conjunto de las dos sedes.
+FFB|Olympic Q-Series Orlando|2028-06-08|2028-06-11|Orlando, EE. UU.|/3|/3||P|Las 3+3 plazas salen del conjunto de las dos sedes.
+GAR|Mundial 2026, equipos|2026-10-17|2026-10-25||3|3||P|15+15 gimnastas.|equipos
+GAR|Mundial 2027, equipos|2027-09-28|2027-10-06||9|9||P|45+45 gimnastas.|equipos
+GAR|Mundial 2027, individuales|2027-09-28|2027-10-06||17|21||P|Por equipos no clasificados (3+3), concurso general (8+14) y aparatos (6+4).
+GAR|Copa del Mundo por aparatos 2028|2028-02-24|2028-04-15|Varias|12|8||P|
+GAR|Campeonatos continentales 2028|~2028-04-01|~2028-05-31|Varias|5|5||P|
+GRY|Mundial 2026, individual|2026-08-12|2026-08-16|Fráncfort, Alemania||3||P||individuales
+GRY|Mundial 2026, conjuntos|2026-08-12|2026-08-16|Fráncfort, Alemania||3||P||conjuntos
+GRY|Copa del Mundo 2026-2027, individual|~2027-06-30|~2027-06-30|||2||K|Ranking de marzo de 2026 a junio de 2027.|individuales|2026-03-01
+GRY|Copa del Mundo 2026-2027, conjuntos|~2027-06-30|~2027-06-30|||1||K|Ranking de marzo de 2026 a junio de 2027.|conjuntos|2026-03-01
+GRY|Mundial 2027, individual|2027-09-15|2027-09-19|Bakú, Azerbaiyán||12||P||individuales
+GRY|Mundial 2027, conjuntos|2027-09-15|2027-09-19|Bakú, Azerbaiyán||4||P||conjuntos
+GRY|Campeonatos continentales 2028, individual|~2028-04-01|~2028-05-31|Varias||5||P||individuales
+GRY|Campeonatos continentales 2028, conjuntos|~2028-04-01|~2028-05-31|Varias||5||P||conjuntos
+GTR|Mundial 2027|~2027-11-01|~2027-11-30|Por confirmar|8|8||P|Mínimo 4 y máximo 8 por sexo.
+GTR|Copa del Mundo 2027-2028|~2028-04-30|~2028-04-30||12|12||K|Mínimo 4 y máximo 12 por sexo. Seis pruebas de mayo de 2027 a abril de 2028.||2027-05-01
+GTR|Campeonatos continentales 2028|~2028-04-01|~2028-05-31|Varias|4|4||P|Máximo 4 por sexo, para continentes sin clasificado.
+GLF|Ranking olímpico femenino|2028-06-05|2028-06-05|||59||K|||2026-06-08
+GLF|Ranking olímpico masculino|2028-06-19|2028-06-19||59|||K|El mismo día se fijan los 16 equipos mixtos.||2026-06-22
+WLF|Ranking olímpico de halterofilia|2028-05-07|2028-05-07||54|54||K|Se publica el 23 de mayo de 2028.||2026-07-27
+HOC|Pro League 2025-2026|2025-12-09|2026-06-28|Varias|1|1||P|
+HOC|Juegos Asiáticos|2026-09-19|2026-10-04|Aichi-Nagoya, Japón|1|1||P|
+HOC|Pro League 2026-2027|2026-12-08|2027-06-27|Varias|1|1||P|
+HOC|Juegos Panamericanos|2027-07-23|2027-08-08|Lima, Perú|1|1||P|El reglamento de hockey da del 16 de julio al 1 de agosto.
+HOC|Europeo de naciones|2027-07-28|2027-08-08|Londres, Reino Unido|1|1||P|
+HOC|Juegos Africanos|2027-08-27|2027-09-10|El Cairo, Egipto|1|1||P|Fecha y sede del torneo masculino, según Wikipedia.
+HOC|Copa de Oceanía|~2027-09-01|~2027-09-30|Nueva Zelanda|1|1||P|Fecha y sede del torneo masculino, según Wikipedia.
+HOC|Preolímpicos de hockey|2027-12-10|2027-12-20|Por anunciar|4|4||P|Fechas anunciadas por la FIH en diciembre de 2026. El reglamento de septiembre los situaba en marzo de 2028.
+JUD|Ranking mundial, plaza directa|2028-06-12|2028-06-12||119|119||K|17 por categoría de peso.||2026-06-15
+JUD|Ranking mundial, cupo continental|2028-06-12|2028-06-12||52|52||K|África 12, Europa 13, Asia 12, Oceanía 4 y América 11 por sexo.||2026-06-15
+JUD|Invitaciones para el equipo mixto|2028-06-12|2028-06-12||||6|K|
+LAC|Mundial de Sixes|~2027-10-01|~2027-11-30|Por confirmar|4|4||P|Totallympics lo sitúa del 4 al 10 de octubre.
+LAC|Clasificatorio final|~2028-03-01|~2028-04-30|Por confirmar|1|1||P|
+WRE|Mundial de lucha|2027-09-11|2027-09-19|Las Vegas, EE. UU.|48|24||P|Cuatro medallistas por categoría.
+WRE|Ranking UWW|~2028-03-20|~2028-03-20||36|18||K|Incluye los continentales de febrero y marzo de 2028.||2027-02-15
+WRE|Clasificatorio de África y Oceanía|2028-03-24|2028-03-26|Por confirmar|24|12||P|
+WRE|Clasificatorio panamericano|2028-03-31|2028-04-02|Por confirmar|24|12||P|
+WRE|Clasificatorio europeo|2028-04-07|2028-04-09|Por confirmar|24|12||P|
+WRE|Clasificatorio asiático|2028-04-14|2028-04-16|Por confirmar|24|12||P|
+WRE|Clasificatorio mundial|2028-05-18|2028-05-21|Por confirmar|12|6||P|
+MPN|Juegos Europeos|2027-06-17|2027-06-22|Estambul, Turquía|8|8||P|Plazas de Europa. Fecha del calendario de la UIPM.
+MPN|Juegos Panamericanos|2027-07-23|2027-07-27|Lima, Perú|5|5||P|Plazas de América. Fecha del calendario de la UIPM.
+MPN|Juegos Africanos|2027-09-01|2027-09-03|Egipto|1|1||P|Plaza de África. El reglamento habla del campeonato africano y el calendario de la UIPM solo recoge estos juegos.
+MPN|Campeonato asiático|2027-09-13|2027-09-19|Almaty, Kazajistán|5|5||P|Plazas de Asia. Fecha del calendario de la UIPM.
+MPN|Clasificatorio de Oceanía|~2027-01-01|~2027-12-31|Por confirmar|1|1||P|Plaza de Oceanía. Aún no figura en el calendario de la UIPM.
+MPN|Final de la Copa del Mundo 2027|2027-05-28|2027-05-30|Turquía (Estambul)|1|1||P|El reglamento la situaba en Budapest. Fecha y sede del calendario de la UIPM.
+MPN|Mundial 2027|2027-08-17|2027-08-23|Budapest, Hungría|1|1||P|Fecha del calendario de la UIPM.
+MPN|Mundial 2028|~2028-05-01|~2028-06-15|El Cairo, Egipto|3|3||P|
+MPN|Ranking olímpico|~2028-06-15|~2028-06-15||4|4||K|
+PSP|Ranking olímpico de esprint|2027-12-31|2027-12-31||79|79||K|Se suman 2+2 del país anfitrión.||2026-04-20
+PSP|Clasificatorios continentales|~2028-02-01|~2028-05-31|Europa, del 9 al 14 de mayo de 2028|36|36||P|
+PSL|Ranking olímpico de eslalon|2027-10-03|2027-10-03||19|19||K|10 en canoa, 6 en kayak y 3 en kayak cross.||2026-07-20
+PSL|Clasificatorios continentales|~2028-02-01|~2028-05-31|Varias|15|15||P|1 por continente y prueba.
+PSL|Clasificatorio mundial|~2028-04-01|~2028-06-05|Por confirmar|6|6||P|
+ROW|Mundial de remo|2027-08-23|2027-08-29|Lucerna, Suiza|151|151||P|49 barcos por sexo.
+ROW|Regatas clasificatorias continentales|~2027-10-01|~2028-05-15|Por confirmar|18|18||P|Skiff: Asia y Oceanía 5, África 5, América 5 y Europa 3 por sexo.
+ROW|Regata clasificatoria final|~2028-05-01|~2028-06-10|Por confirmar|44|44||P|12 barcos por sexo.
+RCB|Mundial de beach sprint|2027-10-06|2027-10-09|Oeiras, Portugal|12|12||P|
+RCB|Clasificatorios continentales|~2027-01-15|~2027-12-10|Por confirmar|18|18||P|
+RU7|Mundial SVNS|2027-04-09|2027-05-30|Hong Kong, Valladolid y Burdeos|4|4||P|Sedes y fechas según Totallympics. El reglamento exige terminar antes del 30 de mayo.
+RU7|Clasificatorio europeo|2027-06-23|2027-06-26|Estambul, Turquía|1|1||P|
+RU7|Clasificatorio de Norteamérica|2027-06-26|2027-06-27|Halifax, Canadá|1|1||P|
+RU7|Clasificatorios de África, Asia, Oceanía y Sudamérica|~2027-06-01|~2027-12-31|Por confirmar|4|4||P|1 por región y sexo.
+RU7|Repesca olímpica final|~2028-04-01|~2028-06-20|Por confirmar|1|1||P|
+SKB|Ranking mundial, street y park|2028-06-11|2028-06-11||40|40||K|20 por prueba. Puntúan mundiales, copas del mundo y Q-Series.||2026-06-11
+SQU|Juegos Asiáticos|2026-09-19|2026-10-04|Nagoya, Japón|1|1||P|
+SQU|Juegos Europeos|2027-06-22|2027-06-26|Estambul, Turquía|1|1||P|
+SQU|Juegos Panamericanos|2027-07-23|2027-08-08|Lima, Perú|1|1||P|
+SQU|Juegos del Pacífico|2027-07-24|2027-08-08|Tahití|1|1||P|
+SQU|Clasificatorio africano|2027-08-17|2027-08-21|Por confirmar|1|1||P|
+SQU|Ranking mundial PSA|2028-05-22|2028-05-22||8|8||K|
+SQU|Clasificatorio mundial final|2028-06-06|2028-06-10|Por confirmar|1|1||P|24 participantes por sexo.
+SRF|Juegos Asiáticos|2026-09-25|2026-09-29|Aichi, Japón|1|1||P|
+SRF|World Surfing Games 2026|2026-11-06|2026-11-15|Punta Rocas, Perú|1|1||P|Plaza por equipos.
+SRF|World Surfing Games 2027|2027-05-22|2027-05-30|El Salvador|3|3||P|1 por equipos y 2 continentales (África y Oceanía).
+SRF|Juegos Panamericanos|2027-07-23|2027-08-08|Lima, Perú|1|1||P|
+SRF|Europeo de surf|~2027-04-01|~2027-12-31|Por confirmar|1|1||P|
+SRF|World Surfing Games 2028|~2028-03-01|~2028-06-15|Por confirmar|7|7||P|
+SRF|Ranking del Championship Tour WSL|2028-06-15|2028-06-15||8|8||K|||2027-08-15
+TKW|Grand Slam Champions Series|2027-12-12|2027-12-13|Wuxi, China|4|4||P|
+TKW|Ranking olímpico de taekwondo|2028-01-06|2028-01-06||20|20||K|5 por categoría de peso.
+TKW|Clasificatorios continentales|~2028-02-01|~2028-04-30|Por confirmar|36|36||P|8 por sexo en África, Asia, Europa y América; 4 en Oceanía.
+TEN|Juegos Asiáticos|2026-09-19|2026-10-04|Aichi-Nagoya, Japón|1|1||P|Para quien gane el individual.
+TEN|Juegos Panamericanos|2027-07-23|2027-08-08|Lima, Perú|1|1||P|Para quien gane el individual.
+TEN|Juegos del Pacífico|2027-07-24|2027-08-08|Tahití|1|1||P|Para quien gane el individual.
+TEN|Juegos Africanos|2027-08-20|2027-09-03|El Cairo, Egipto|1|1||P|Para quien gane el individual.
+TEN|Ranking ATP y WTA, individuales|2028-06-12|2028-06-12||56|56||K|Otras 2+2 plazas son para campeones olímpicos o de Grand Slam.
+TEN|Ranking combinado, dobles|2028-06-12|2028-06-12||31|31||K|A ellas se suma una pareja del país anfitrión.|parejas
+TTE|Europeo, clasificatorio de equipos mixtos|2027-06-20|2027-06-22|Estambul, Turquía|||1|P|Una de las cinco plazas continentales.|equipos
+TTE|Otros clasificatorios continentales de equipos|~2027-06-01|~2027-10-31|Varias|||4|P||equipos
+TTE|Copa del Mundo de equipos mixtos|~2027-11-15|~2027-12-20|Por confirmar|||6|P||equipos
+TTE|Ranking de equipos mixtos|~2028-01-15|~2028-01-15||||2|K||equipos
+TTE|Clasificatorios continentales de dobles|~2027-06-01|~2028-02-28|Varias|5|5|5|P||parejas
+TTE|Clasificatorios continentales individuales|~2028-01-04|~2028-02-28|Varias|21|21||P|
+TTE|Ranking de dobles|2028-03-13|2028-03-13||2|2|2|K||parejas
+TTE|Clasificatorio mundial de dobles|~2028-03-15|~2028-05-07|Por confirmar|4|4|4|P||parejas
+TTE|Equipos adicionales por jugadores clasificados|2028-05-15|2028-05-15||||2|K||equipos
+TTE|Parejas adicionales|2028-05-22|2028-05-22||4|4|4|K||parejas
+TTE|Ranking individual|2028-06-05|2028-06-05||10|10||K|Hasta 10 por sexo.
+SHO|Mundial de tiro|2026-11-01|2026-11-14|Doha, Catar|18|18||P|
+SHO|Campeonato de las Américas 2026|2026-11-21|2026-12-01|Lima, Perú|6|6||P|
+SHO|Europeo de 10 m 2027|2027-03-06|2027-03-20|Granada, España|4|4||P|
+SHO|Copa del Mundo, plato, Acapulco|2027-03-11|2027-03-20|Acapulco, México|2|2||P|
+SHO|Copa del Mundo, Nueva Delhi|2027-04-21|2027-04-30|Nueva Delhi, India|6|6||P|
+SHO|Copa del Mundo, Múnich|2027-05-22|2027-05-29|Múnich, Alemania|4|4||P|
+SHO|Copa del Mundo, plato, Lonato|2027-06-03|2027-06-13|Lonato, Italia|2|2||P|
+SHO|Juegos Europeos|2027-06-16|2027-06-27|Estambul, Turquía|6|6||P|
+SHO|Copa del Mundo, Bakú|2027-07-15|2027-07-23|Bakú, Azerbaiyán|4|4||P|
+SHO|Juegos Panamericanos|2027-07-23|2027-08-08|Lima, Perú|9|9||P|
+SHO|Juegos Africanos|2027-08-20|2027-09-03|El Cairo, Egipto|8|8||P|
+SHO|Copa del Mundo, plato, Hangzhou|2027-09-03|2027-09-12|Hangzhou, China|2|2||P|
+SHO|Europeo de 25 y 50 m 2027|2027-09-09|2027-09-25|Bakú, Azerbaiyán|4|4||P|
+SHO|Mundial de plato|2027-09-23|2027-10-02|El Cairo, Egipto|6|6||P|
+SHO|Copa del Mundo, Roma|2027-10-05|2027-10-14|Roma, Italia|4|4||P|
+SHO|Europeo de plato 2027|2027-10-07|2027-10-23|Osijek, Croacia|4|4||P|
+SHO|Asiático de plato 2027|2027-10-23|2027-11-04|Xi'an, China|2|2||P|
+SHO|Mundial de carabina y pistola|2027-10-28|2027-11-09|Daegu, Corea del Sur|12|12||P|
+SHO|Oceanía, plato|2027-11-17|2027-11-24|Melbourne, Australia|2|2||P|
+SHO|Oceanía, carabina y pistola|2027-11-25|2027-11-30|Brisbane, Australia|4|4||P|
+SHO|Asiático de carabina y pistola 2027|2027-12-01|2027-12-10|Nueva Delhi, India|4|4||P|
+SHO|Asiático 2028, Doha|2028-01-05|2028-01-18|Doha, Catar|10|10||P|
+SHO|Campeonato de las Américas 2028|~2028-01-15|~2028-04-30|Ciudad de Guatemala|6|6||P|
+SHO|Europeo de 10 m 2028|2028-02-27|2028-03-04|Győr, Hungría|4|4||P|
+SHO|Europeo de plato 2028|2028-03-12|2028-03-27|Nicosia, Chipre|4|4||P|
+SHO|Asiático de plato 2028|2028-03-16|2028-03-28|Ciudad de Kuwait|4|4||P|
+SHO|Asiático de carabina y pistola 2028|2028-04-16|2028-04-29|Shymkent, Kazajistán|7|7||P|
+SHO|Europeo de 25 y 50 m 2028|2028-04-26|2028-05-07|Osijek, Croacia|4|4||P|El plazo de clasificación termina el 1 de mayo.
+SHO|Ranking olímpico de tiro|2028-05-01|2028-05-01||6|6||K|||2026-07-31
+TRI|Mundial de relevo mixto 2026|2026-07-12|2026-07-12|Hamburgo, Alemania|2|2||P|
+TRI|Mundial de relevo mixto 2027|2027-06-05|2027-06-06|Roma, Italia|2|2||P|Según Wikipedia.
+TRI|Juegos Asiáticos|2026-09-20|2026-09-21|Aichi-Nagoya, Japón|1|1||P|Plaza de nueva bandera: 1 por continente y sexo.
+TRI|Juegos Europeos|~2027-06-16|~2027-06-27|Estambul, Turquía|1|1||P|Plaza de nueva bandera: 1 por continente y sexo.
+TRI|Juegos Panamericanos|2027-07-23|2027-08-08|Lima, Perú|1|1||P|Plaza de nueva bandera: 1 por continente y sexo. El reglamento de triatlón da del 16 de julio al 1 de agosto.
+TRI|Juegos del Pacífico|2027-07-24|2027-08-08|Tahití|1|1||P|Plaza de nueva bandera: 1 por continente y sexo.
+TRI|Juegos Africanos|2027-08-20|2027-09-03|El Cairo, Egipto|1|1||P|Plaza de nueva bandera: 1 por continente y sexo. El reglamento de triatlón, anterior al cambio de fechas, da del 20 de enero al 7 de febrero de 2027.
+TRI|Ranking de relevo mixto|2028-05-18|2028-05-18||16|16||K|
+TRI|Ranking olímpico individual|2028-05-18|2028-05-18||21|21||K|||2026-05-18
+TRI|Ranking mundial, plaza de nueva bandera|2028-05-18|2028-05-18||5|5||K|1 por continente y sexo.
+SAL|Mundial de clases individuales|2027-01-15|2027-01-23|Fortaleza, Brasil|34|34||P|Windsurf 10, kite 8 y dinghy 16 por sexo.
+SAL|Mundial de clases dobles|2027-07-22|2027-08-01|Gdynia, Polonia|8|8|16|P|Skiff, dinghy mixto y multicasco mixto.
+SAL|Clasificatorios continentales|~2027-02-01|~2028-04-30|Varias|24|24|12|P|El reglamento suma 60 barcos en el desglose y 70 en el total que imprime.
+SAL|Last Chance Regatta|~2028-03-01|~2028-05-31|Por confirmar|21|21|7|P|
+SAL|Last Chance Regatta, naciones emergentes|~2028-03-01|~2028-05-31|Por confirmar|2|2||P|
+VVO|Continentales femeninos 2026|2026-08-21|2026-09-13|Cinco continentes||5||P|Canadá, Tailandia, Egipto, Turquía y Brasil.
+VVO|Continentales masculinos 2026|2026-09-04|2026-09-26|Cinco continentes|5|||P|Japón, Cuba, Brasil, Túnez y Polonia.
+VVO|Copa del Mundo femenina|2027-08-20|2027-09-05|Canadá y Estados Unidos||3||P|
+VVO|Copa del Mundo masculina|2027-09-10|2027-09-26|Polonia|3|||P|
+VVO|Ranking FIVB femenino|2028-06-11|2028-06-11|||3||K|Fecha por confirmar en el reglamento.
+VVO|Ranking FIVB masculino|2028-06-18|2028-06-18||3|||K|
+VBV|Continentales 2026|2026-08-12|2026-11-09|Cinco continentes|5|5||P|1 por continente y sexo.
+VBV|Mundial de vóley playa|2027-08-13|2027-08-22|Países Bajos|1|1||P|
+VBV|Ranking olímpico de vóley playa|2028-03-31|2028-03-31||14|14||K|Fecha de corte entre el 29 de febrero y el 31 de marzo.||2026-08-01
+VBV|Olympic Q-Series Shanghái|2028-05-11|2028-05-14|Shanghái, China|/3|/3||P|Las 3+3 plazas salen del conjunto de las tres sedes.
+VBV|Olympic Q-Series Montreal|2028-06-01|2028-06-04|Montreal, Canadá|/3|/3||P|Las 3+3 plazas salen del conjunto de las tres sedes.
+VBV|Olympic Q-Series Orlando|2028-06-08|2028-06-11|Orlando, EE. UU.|/3|/3||P|Las 3+3 plazas salen del conjunto de las tres sedes.`.split('\n').map((l,i)=>{const a=l.split('|'),dt=s=>{const[y,m,d]=s.replace('~','').split('-').map(Number);return new Date(y,m-1,d)};const d=D.find(x=>x.c===a[0]);return{i,d,n:a[1],s:dt(a[2]),e:dt(a[3]),ap:a[2][0]==='~',p:a[4]||'',m:a[5]||'',w:a[6]||'',x:a[7]||'',k:a[8],t:a[9]||'',u:a[10]||d.u,w0:a[11]?dt(a[11]):null}});
+const $=s=>document.getElementById(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ic=(c,k='')=>`<svg class="ic ${k}" viewBox="0 0 24 24" aria-hidden="true">${I[ICO[c]||c]}</svg>`;
+const n=new Date(),T=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],ML=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fd=e=>{const a=e.s,b=e.e,y=b.getFullYear();if(e.ap){const A=ML[a.getMonth()],B=ML[b.getMonth()];return(a.getMonth()===b.getMonth()&&a.getFullYear()===y?`${A} de ${y}`:a.getFullYear()===y?`entre ${A} y ${B} de ${y}`:`entre ${A} de ${a.getFullYear()} y ${B} de ${y}`)+', sin cerrar'}
+ if(+a===+b)return`${b.getDate()} ${M[b.getMonth()]} ${y}`;return`${a.getDate()}${a.getMonth()!==b.getMonth()||a.getFullYear()!==y?' '+M[a.getMonth()]:''}${a.getFullYear()!==y?' '+a.getFullYear():''} a ${b.getDate()} ${M[b.getMonth()]} ${y}`};
+const cl=s=>s.replace('/','');
+const pz=e=>{if(!e.m&&!e.w&&!e.x)return e.k==='C'?'previo':'sin cupo fijo';let s=e.m&&e.w?cl(e.m)+'+'+cl(e.w):e.m?cl(e.m)+' H':e.w?cl(e.w)+' M':'';if(e.x)s+=(s?'+':'')+cl(e.x)+' mx';return((e.m+e.w).includes('/')?'parte de ':'')+s};
+const full=e=>{if(!e.m&&!e.w&&!e.x)return e.k==='C'?'No reparte plazas directas':'Sin cupo fijo';const p=[];if(e.m)p.push(cl(e.m)+' masc.');if(e.w)p.push(cl(e.w)+' fem.');if(e.x)p.push(cl(e.x)+' '+({FEI:'abiertas'}[e.d.f]||'mixtas'));return((e.m+e.w).includes('/')?'Parte de ':'')+p.join(' + ')};
+const old=e=>e.e<T;
+// España compite en Europa: fuera las plazas reservadas a otros continentes
+const esp=e=>/África y Europa/.test(e.n)||!(/Asiátic|asiátic|Asia\b|[Aa]frican|África|AfroBasket|[Pp]anamerican|Pacífico|Oceanía|Américas?\b|AmeriCup|americano|Norteamérica|Conmebol|Concacaf|grupos? [CF]\b|Clásico Mundial|Otros clasificatorios continentales/.test(e.n));
+const enE=e=>/España|Barcelona|Granada|Valladolid|La Seu/.test(e.p);
+// ---------- rankings vivos ----------
+const TT='https://totallympics.com/qualification-tracker/los-angeles-2028/',WAt='https://www.worldathletics.org/en/stats/world-rankings',UCI='https://www.uci.org/discipline/';
+const RK={SWM:[['Ranking de World Aquatics','https://www.worldaquatics.com/swimming/rankings']],OWS:[['Ranking de World Aquatics','https://www.worldaquatics.com/open-water/rankings']],ATH:[['Ranking de World Athletics',WAt]],BDM:[['Ranking de la BWF','https://bwfbadminton.com/rankings/']],BK3:[['Ranking de federaciones FIBA 3x3','https://fiba3x3.com/en/rankings/federation.html']],
+CRD:[['Rankings UCI de ruta',UCI+'road/6TBjsDD8902tud440iv1Cu?tab=rankings']],CTR:[['Rankings UCI de pista',UCI+'track/5bBV0EMQvb3ZiTcXbKFLJz?tab=rankings'],['Seguimiento en Totallympics',TT+'qualification-rankings/']],MTB:[['Seguimiento en Totallympics',TT+'qualification-rankings/'],['Disciplinas UCI','https://www.uci.org/disciplines/all/2tLnZMo6WrUBplRXDxyEi7']],BMX:[['Masculino (Totallympics)',TT+'qualification-by-sport/cycling-bmx/uci-bmx-racing-olympic-qualification-ranking-mens-racing-r3990/'],['Femenino (Totallympics)',TT+'qualification-by-sport/cycling-bmx/uci-bmx-racing-olympic-qualification-ranking-womens-racing-r3991/']],
+FEN:[['Clasificaciones de la FIE','https://fie.org/athletes']],EDR:[['Rankings de la FEI','https://data.fei.org/Ranking/List.aspx']],EEV:[['Rankings de la FEI','https://data.fei.org/Ranking/List.aspx']],EJP:[['Rankings de la FEI','https://data.fei.org/Ranking/List.aspx']],GRY:[['Seguimiento en Totallympics',TT+'qualification-rankings/']],GTR:[['Seguimiento en Totallympics',TT+'qualification-rankings/']],
+WLF:[['Ranking olímpico de la IWF','https://iwf.sport/la28-ranking/?view=oqr']],JUD:[['Ranking mundial de la IJF','https://ijf.org/world-ranking']],WRE:[['Ranking de la UWW','https://uww.org/athletes-results/ranking']],MPN:[['Ranking mundial de la UIPM','https://www.uipmworld.org/world-ranking/modern-pentathlon/men-senior-pentathlon-world-ranking-7']],PSP:[['Ranking olímpico LA28','https://rankings.canoeicf.com/']],PSL:[['Ranking olímpico LA28','https://rankings.canoeicf.com/']],SKB:[['World Skateboarding Ranking','https://www.worldskate.org/skateboarding/ranking-wsr.html']],SQU:[['Ranking de la PSA','https://www.psasquashtour.com/rankings/']],SRF:[['Ranking de la WSL','https://www.worldsurfleague.com/athletes/rankings']],TKW:[['Rankings de World Taekwondo','https://www.worldtaekwondo.org/athletes/Ranking/contents']],TTE:[['Rankings de la ITTF','https://www.ittf.com/rankings/']],SHO:[['Ranking olímpico de la ISSF','https://www.issf-sports.org/competitions/olympic-qualification-data/qualification-ranking']],VBV:[['Ranking masculino','https://www.volleyballworld.com/beachvolleyball/world-ranking/men'],['Ranking femenino','https://www.volleyballworld.com/beachvolleyball/world-ranking/women']],ARC:[['Ranking de World Archery','https://www.worldarchery.sport/rankings/world-ranking']]};
+const TR='https://triathlon.org/world-rankings',rkl=e=>{if(e.k!=='K'&&!(e.d.c==='CRT'&&/ranking/.test(e.n)))return[];const f=/femenino/.test(e.n);switch(e.d.c){
+case'CRT':return[['Ranking T20I de la ICC',`https://www.icc-cricket.com/rankings/team-rankings/${f?'womens':'mens'}/t20i`]];
+case'GLF':return[['Ranking olímpico de la IGF',`https://www.igfgolf.org/olympic-golf-ranking/${f?'womens':'mens'}-olympic-golf-ranking`]];
+case'VVO':return[['Ranking mundial FIVB',`https://www.volleyballworld.com/volleyball/world-ranking/${f?'women':'men'}`]];
+case'TEN':{const k=/dobles/.test(e.n)?'doubles':'singles';return[['ATP','https://www.atptour.com/en/rankings/'+k],['WTA','https://www.wtatennis.com/rankings/'+k]]}
+case'TRI':return/relevo/.test(e.n)?[['Ranking olímpico de relevo mixto',TR+'/olympic/mixed-relay']]:/individual/.test(e.n)?[['Masculino',TR+'/olympic/men'],['Femenino',TR+'/olympic/women']]:[['Ranking mundial',TR]];
+default:return RK[e.d.c]||[]}};
+// ---------- enlaces a los torneos ----------
+const W=(t,l)=>[l||'Ficha del torneo (Wikipedia)','https://en.wikipedia.org/wiki/'+encodeURIComponent(t.replace(/ /g,'_'))],OF=(u,l)=>[l||'Web oficial del evento',u],IS=n=>OF('https://www.issf-sports.org/competitions/'+n,'Página oficial (ISSF)');
+// [disciplina o «*», patrón sobre nombre y sede, enlaces]
+const EV=[['MPN',/^Final/,[OF('https://www.uipmworld.org/events','Calendario oficial de la UIPM')]],['*',/^Juegos Europeos|Estambul/,[OF('https://www.2027istanbul.org/en')]],['*',/^Juegos Panamericanos/,[OF('https://www.lima2027.org.pe/')]],['*',/^Juegos Asiáticos/,[OF('https://www.aichi-nagoya2026.org/')]],['*',/^Juegos Africanos/,[W('2027 African Games')]],['*',/^Juegos del Pacífico/,[OF('https://www.tahiti2027.pf/')]],['*',/Q-Series/,[OF('https://www.olympics.com/en/sport-events/2028-olympic-q-series')]],['*',/^Mundial de Budapest/,[OF('https://www.worldaquatics.com/competitions/5546/world-aquatics-championships-budapest-2027')]],['*',/Alta Saboya/,[OF('https://www.hautesavoie2027.com/')]],['*',/Aquisgrán/,[OF('https://www.aachen2026.com/')]],
+['WPO',/^Copa del Mundo/,[W("2027 World Aquatics Men's Water Polo World Cup",'Torneo masculino (Wikipedia)')]],['ARC',/^Mundial/,[W('World Archery Championships')]],
+['BKB',/^Mundial femenino/,[W("2026 FIBA Women's Basketball World Cup")]],['BKB',/^Mundial masculino/,[OF('https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027')]],
+['HBL',/^Europeo femenino/,[W("2026 European Women's Handball Championship")]],['HBL',/^Mundial masculino/,[W("2027 World Men's Handball Championship")]],['HBL',/^Mundial femenino/,[W("2027 World Women's Handball Championship")]],['HBL',/^Europeo masculino/,[W("2028 European Men's Handball Championship")]],
+['BSB',/^Clásico/,[W('2026 World Baseball Classic')]],['BSB',/^Premier/,[W('2027 WBSC Premier12')]],['SBL',/^Copa del Mundo/,[W("2027 Women's Softball World Cup")]],
+['BOX',/^Mundial/,[OF('https://worldboxing.org/first-step-on-road-to-la28-registration-opens-for-2027-world-boxing-championships-in-astana/','Página de World Boxing')]],['BOX',/lasificatorio/,[OF('https://www.olympics.com/en/news/how-to-qualify-for-boxing-la28-olympics','Guía de clasificación (Olympics.com)')]],
+['CRT',/^Mundial/,[OF('https://www.icc-cricket.com/tournaments/womens-t20-worldcup-2026')]],
+['FBL',/^Copa América/,[W('2025 Copa América Femenina')]],['FBL',/^Sub-20/,[W('2026 CONCACAF U-20 Championship')]],['FBL',/^Campeonato femenino/,[W('2026 CONCACAF W Championship')]],['FBL',/^Liga de Naciones/,[W("2027 UEFA Women's Nations League")]],['FBL',/Conmebol$/,[OF('https://www.conmebol.com/noticias/calendario-de-competiciones-torneos-conmebol-2027-2028/','Calendario de Conmebol')]],['FBL',/^Europeo sub-21/,[W('2027 UEFA European Under-21 Championship')]],['FBL',/^Copa África/,[OF('https://www.cafonline.com/caf-u-23-africa-cup-of-nations/')]],['FBL',/^Preolímpico africano/,[W("2028 CAF Women's Olympic qualifying tournament")]],['FBL',/^Copa Asia/,[W('2028 AFC U-23 Asian Cup')]],['FBL',/^Preolímpico asiático/,[W("2028 AFC Women's Olympic Qualifying Tournament")]],['FBL',/Oceanía/,[OF('https://www.oceaniafootball.com/hosts-confirmed-for-2027-ofc-competitions/','Sedes de la OFC')]],
+['GAR',/^Mundial 2026/,[OF('https://rotterdam2026.com/')]],['GRY',/^Mundial 2026/,[OF('https://frankfurt26.de/en/')]],
+['HOC',/^Pro League 2026/,[W("2026–27 Men's FIH Pro League",'Torneo masculino (Wikipedia)')]],['HOC',/^Europeo/,[W("2027 Men's EuroHockey Championship",'Masculino (Wikipedia)'),W("2027 Women's EuroHockey Championship",'Femenino (Wikipedia)')]],['HOC',/^Preolímpicos/,[OF('https://eshockey.es/la-fih-anuncia-las-fechas-de-los-preolimpicos-de-los-angeles-2028','Anuncio de la RFEH')]],
+['LAC',/^Mundial/,[W('2027 World Lacrosse Sixes Championships')]],['PSP',/./,[OF('https://paddleworldwide.com/competitions','Calendario de Paddle Worldwide')]],['PSL',/^Mundial/,[W('2027 ICF Canoe Slalom World Championships')]],['ROW',/^Mundial/,[W('2027 World Rowing Championships')]],['RU7',/^Mundial/,[W('2026–27 SVNS')]],['SRF',/Games 2026/,[W('2026 ISA World Surfing Games')]],
+['SAL',/Fortaleza/,[OF('https://fortaleza2027.sailing.org/')]],['SAL',/Gdynia/,[OF('https://www.sailing.org/2026/11/02/notice-of-race-published-for-the-2027-world-sailing-championships-in-gdynia/','Anuncio de regata (World Sailing)')]],
+['VVO',/^Copa del Mundo femenina/,[W("2027 FIVB Women's Volleyball World Cup")]],['VVO',/^Copa del Mundo masculina/,[W("2027 FIVB Men's Volleyball World Cup")]],['VBV',/./,[W('Volleyball at the 2028 Summer Olympics','Vías de clasificación (Wikipedia)')]],['VVO',/./,[W('Volleyball at the 2028 Summer Olympics','Vías de clasificación (Wikipedia)')]],['FBL',/./,[W("Football at the 2028 Summer Olympics – Women's qualification",'Vías de clasificación (Wikipedia)')]],
+...[[/Mundial de tiro/,3421],[/Acapulco/,3463],[/^Copa del Mundo, Nueva Delhi/,3466],[/Múnich/,3468],[/Lonato/,3469],[/^Copa del Mundo, Bakú/,3471],[/Hangzhou/,3472],[/^Mundial de plato/,3473],[/^Copa del Mundo, Roma/,3474],[/^Mundial de carabina/,3475]].map(([x,n])=>['SHO',x,[IS(n)]])];
+const CF={AQUA:'https://www.worldaquatics.com/competitions',WAA:'https://www.worldarchery.sport/events/calendar',WBSC:'https://www.wbsc.org/en/calendar',WB:'https://worldboxing.org/competitions/',UCI:'https://www.uci.org/disciplines/all/2tLnZMo6WrUBplRXDxyEi7',FEI:'https://data.fei.org/Calendar/Search.aspx',FIE:'https://fie.org/events',FIG:'https://www.gymnastics.sport/site/events/search.php',IHF:'https://www.ihf.info/competitions',FIH:'https://www.fih.hockey/events',WL:'https://worldlacrosse.sport/events/',UIPM:'https://www.uipmworld.org/events',WR:'https://worldrowing.com/events/',WS:'https://www.sailing.org/events/',ISSF:'https://www.issf-sports.org/calendar',WC:'https://www.worldclimbing.com/calendar/index',WTRI:'https://triathlon.org/events',UWW:'https://uww.org/events',PWW:'https://paddleworldwide.com/competitions'};
+const TS=Object.fromEntries('VVO volleyball 3102,BSB baseball 3515,FFB flag-football 3646,CRT cricket 3585,EDR equestrian 3103,EEV equestrian 3103,EJP equestrian 3103,GRY gymnastics-rhythmic 3671,ARC archery 3171,SWA artistic-swimming 3180,ATH athletics 3458,BDM badminton 3507,BKB basketball 3076,BK3 basketball-3x3 3546,VBV beach-volleyball 3549,BOX boxing 3552,CLB climbing 3752,BMX cycling-bmx 3588,BMF cycling-bmx 3588,MTB cycling-mountain-bike 3593,CRD cycling-road 3597,CTR cycling-track 3602,DIV diving 3616,FEN fencing 3631,FBL football 3075,GLF golf 3651,GAR gymnastics-artistic 3655,GTR gymnastics-trampoline 3674,HBL handball 3077,HOC hockey 3615,JUD judo 3679,LAC lacrosse 3695,MPN modern-pentathlon 3697,ROW rowing 3700,RU7 rugby-sevens 3716,SAL sailing 3719,SHO shooting 3517,SKB skateboarding 3745,PSL slalom-paddle 3567,SBL softball 3750,PSP sprint-paddle 3574,SQU squash 3759,SRF surfing 3762,SWM swimming 3765,TTE table-tennis 3809,TKW taekwondo 3816,TEN tennis 3825,TRI triathlon 3831,WPO water-polo 3837,WLF weightlifting 3840,WRE wrestling 3854'.split(',').map(x=>{const[c,n,r]=x.split(' ');return[c,`${TT}qualification-by-sport/${n}/qualification-tracker-r${r}/`]}));
+const seg=e=>TS[e.d.c]?[['Quién se ha clasificado ya (Totallympics)',TS[e.d.c]]]:[];
+const evl=e=>{if(e.k==='K')return[];const m=EV.find(([c,x])=>(c==='*'||c===e.d.c)&&(x.test(e.n)||x.test(e.p)));if(m)return m[2];return CF[e.d.f]?[['Calendario oficial de la federación',CF[e.d.f]]]:seg(e)};
+const an=a=>a.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('');
+const lk=e=>{const a=[...evl(e),...rkl(e)];return a.length?`<div class="rk">${an(a)}</div>`:''};
+const lkA=e=>{const a=[...evl(e),...rkl(e)],s=seg(e).filter(x=>!a.some(y=>y[1]===x[1]));return`<div class="rk" style="padding:0">${an([...a,...s])}</div>`};
+const xe=e=>enE(e)?' <i class="esp" style="font-style:normal">En España</i>':'';
+// ---------- estado ----------
+let S={v:'linea',q:'',fed:'',tip:'',fut:false,es:false,desc:false};try{S={...S,...JSON.parse(localStorage.getItem('la28')||'{}')}}catch{}
+const VS=['linea','calendario','fechas','rankings','evento','federaciones'];if(VS.includes(location.hash.slice(1)))S.v=location.hash.slice(1);if(!VS.includes(S.v))S.v='linea';
+let cur=new Date(T.getFullYear(),T.getMonth(),1),sel=null;
+const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const L=()=>E.filter(e=>(!S.fed||e.d.f===S.fed)&&(!S.tip||S.v==='rankings'||S.tip.includes(e.k))&&(S.v!=='rankings'||e.k==='K')&&(!S.fut||!old(e))&&(!S.es||esp(e))&&(!S.q||nz([e.n,e.d.n,e.d.f,F[e.d.f],e.p].join(' ')).includes(nz(S.q.trim()))));
+const feds=Object.keys(F).sort((a,b)=>D.find(d=>d.f===a).n.localeCompare(D.find(d=>d.f===b).n,'es'));
+const deps=f=>D.filter(d=>d.f===f).map(d=>d.n).join(', ');
+$('fed').innerHTML='<option value="">Todas las federaciones</option>'+feds.map(f=>`<option value="${f}">${esc(deps(f).split(',')[0])} · ${esc(F[f])}</option>`).join('');
+$('sub').textContent=`${feds.length} federaciones, ${D.length} disciplinas y ${E.length} procesos, con las plazas que reparte cada uno. Los Juegos, del 14 al 30 de julio de 2028.`;
+const li=e=>`<div class="lw"><button class="li${old(e)?' oldr':''}" data-e="${e.i}">${ic(e.d.c)}<span><b>${esc(e.n)}${xe(e)}</b><small>${esc(e.d.n)}. ${fd(e)}${e.p?'. '+esc(e.p):''}</small></span><i class="ev ${e.k}${e.ap?' ap':''}">${pz(e)}</i></button>${lk(e)}</div>`;
+$('next').innerHTML='<b>Próximas citas que reparten plazas</b>'+E.filter(e=>!e.ap&&e.k!=='C'&&e.e>=T&&(e.m||e.w||e.x)&&e.s>=T).sort((a,b)=>a.s-b.s).slice(0,4).map(e=>`<button data-e="${e.i}">${ic(e.d.c)}<span>${e.s.getDate()} ${M[e.s.getMonth()]} ${e.s.getFullYear()}</span><span>${esc(e.d.n)}: ${esc(e.n)}</span><span class="pz">${pz(e)}</span></button>`).join('');
+// ---------- línea del tiempo ----------
+const Y0=2026,M0=5,NM=26,cv=document.createElement('canvas').getContext('2d');
+function line(l,keep){const box=$('tl'),mw=innerWidth<700?58:74,nw=innerWidth<700?122:210;cv.font='700 13px Archivo, sans-serif';
+ const X=d=>{const i=(d.getFullYear()-Y0)*12+d.getMonth()-M0;return(i+(d.getDate()-1)/new Date(d.getFullYear(),d.getMonth()+1,0).getDate())*mw};
+ const W=NM*mw+60,sx=box.scrollLeft,sy=box.scrollTop;
+ let h='<div class="hd"><div class="nm" style="border-bottom:0"><b>Disciplina</b></div>';
+ for(let i=0;i<NM;i++){const m=(M0+i)%12,y=Y0+Math.floor((M0+i)/12);h+=`<div class="mo${!m||!i?' y':''}">${M[m]}${!m||!i?' '+y:''}</div>`}h+='<div style="width:60px"></div></div>';
+ for(const f of feds)for(const d of D.filter(x=>x.f===f)){const ev=l.filter(e=>e.d===d).sort((a,b)=>a.s-b.s);if(!ev.length)continue;const lanes=[];let o='';
+  for(const e of ev){const t=pz(e),tw=cv.measureText(t).width+20;let a=Math.max(0,X(e.s)),b=X(e.e)+mw/31;if(b<=0)b=a;let w=Math.max(tw,b-a);const st=a;let k=lanes.findIndex(z=>z<=st-3);if(k<0)k=lanes.length;lanes[k]=a+w;const y=6+k*30;
+   o+=`<button class="ev ${e.k}${e.ap?' ap':''}${old(e)?' old':''}" data-e="${e.i}" style="left:${a}px;width:${w}px;top:${y}px" title="${esc(e.n)}, ${fd(e)}" aria-label="${esc(d.n+': '+e.n+', '+fd(e)+', '+full(e))}">${t}</button>`}
+  h+=`<div class="rw"><button class="nm" data-f="${d.f}">${ic(d.c)}<span><b>${esc(d.n)}</b><small>${f==='WRU'?'WR':f==='WAA'||f==='WC'||f==='WTRI'||f==='WSQ'||f==='WB'||f==='WL'||f==='WR'||f==='WS'||f==='WSK'||f==='WA'||f==='AQUA'||f==='ITF'?F[f]:f}</small></span></button><div class="tr" style="width:${W}px;height:${Math.max(48,lanes.length*30+10)}px">${o}</div></div>`}
+ h+=`<div class="now" style="left:${nw+X(T)}px"><i>hoy</i></div>`;
+ box.innerHTML=`<div class="in" style="--m:${mw}px">${h}</div>`;if(keep){box.scrollLeft=sx;box.scrollTop=sy}else box.scrollLeft=Math.max(0,X(T)-mw*.6)}
+// ---------- calendario ----------
+const on=(e,d)=>e.s<=d&&e.e>=d,len=e=>(e.e-e.s)/864e5;
+function cal(l){const y=cur.getFullYear(),m=cur.getMonth(),N=new Date(y,m+1,0),off=(cur.getDay()+6)%7;$('mt').textContent=`${ML[m]} ${y}`;
+ const day=l.filter(e=>!e.ap&&len(e)<=45),mon=l.filter(e=>e.s<=N&&e.e>=cur);
+ let h=['lun','mar','mié','jue','vie','sáb','dom'].map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat(off);
+ for(let i=1;i<=N.getDate();i++){const d=new Date(y,m,i),ev=day.filter(e=>on(e,d)),cs=[...new Map(ev.map(e=>[e.d.c,e])).values()];
+  h+=`<button data-d="${i}" class="${+d===+T?'hoy ':''}${sel===i?'on':''}" aria-label="${i} de ${ML[m]}, ${ev.length} procesos"><b>${i}</b><span class="ics">${cs.slice(0,4).map(e=>ic(e.d.c,e.k==='C'?'c':'')).join('')}</span>${ev.length>1?`<em>${ev.length}</em>`:''}</button>`}
+ const r=(off+N.getDate())%7;if(r)h+='<span></span>'.repeat(7-r);$('g').innerHTML=h;
+ const by=(a,b)=>a.s-b.s||a.e-b.e;let s='';
+ if(sel){const d=new Date(y,m,sel),ev=day.filter(e=>on(e,d)).sort(by);s+=`<h3>${sel} de ${ML[m]}</h3>`+(ev.map(li).join('')||'<p>Sin competiciones con fecha cerrada este día.</p>')}
+ else{const ev=mon.filter(e=>day.includes(e)).sort(by);s+=`<h3>Con fecha cerrada este mes</h3>`+(ev.map(li).join('')||'<p>Ninguna con estos filtros.</p>')}
+ const o=mon.filter(e=>!day.includes(e)).sort(by);if(o.length){const c=o.filter(largo),d=o.filter(e=>!largo(e));if(d.length)s+='<h3>Este mes, sin día fijado</h3>'+d.map(li).join('');if(c.length)s+='<h3>En plazo</h3>'+chips(c,'Procesos de varios meses')};$('side').innerHTML=s}
+// ---------- por fechas ----------
+// Un proceso largo no se cuelga del mes en que empieza: sale como etiqueta en cada mes de su plazo
+const mi=d=>d.getFullYear()*12+d.getMonth(),largo=e=>mi(e.s)!==mi(e.e)&&(e.ap||len(e)>45);
+const chips=(A,t)=>A.length?`<div class="ch"><span>${t}</span>${A.map(e=>`<button data-e="${e.i}" title="${esc(e.n)}, ${fd(e)}">${ic(e.d.c)}<span>${esc(e.d.n)}, hasta ${M[e.e.getMonth()]} ${e.e.getFullYear()}</span><b>${pz(e)}</b></button>`).join('')}</div>`:'';
+function fch(l){const by=(a,b)=>a.f-b.f||a.e.ap-b.e.ap||a.e.d.n.localeCompare(b.e.d.n,'es'),abi=l.filter(e=>largo(e)&&e.ap).sort((a,b)=>a.e-b.e||a.s-b.s),lar=l.filter(largo);
+ // los torneos largos con fechas cerradas se anotan al final, cuando se deciden las plazas
+ const A=l.filter(e=>!(largo(e)&&e.ap)).map(e=>({e,f:largo(e)?e.e:e.s})).sort(by);if(S.desc)A.reverse();
+ let h=`<div class="top"><button id="ord">${S.desc?'De más lejano a más próximo ↑':'De más antiguo a más lejano ↓'}</button><button id="irh">Ir a hoy</button>${abi.length?`<button id="irs">Sin fecha cerrada (${abi.length})</button>`:''}</div>`;
+ const ms=new Set(A.map(x=>mi(x.f)));for(const e of lar)for(let k=mi(e.s);k<=mi(e.e);k++)if(k>=mi(T))ms.add(k);
+ const O=[...ms].sort((a,b)=>S.desc?b-a:a-b),hl=`<p id="hl">Hoy, ${T.getDate()} de ${ML[T.getMonth()]} de ${T.getFullYear()}</p>`;let done=false;
+ for(const k of O){if(!done&&(S.desc?k<mi(T):k>mi(T))){done=true;h+=hl}
+  h+=`<h2>${ML[k%12]} ${Math.floor(k/12)}</h2>`;for(const x of A.filter(x=>mi(x.f)===k)){if(!done&&k===mi(T)&&(S.desc?x.f<T:x.f>=T)){done=true;h+=hl}h+=li(x.e)}
+  if(k>=mi(T))h+=chips(lar.filter(e=>mi(e.s)<=k&&mi(e.e)>=k&&(e.ap||mi(e.e)!==k)),'En plazo este mes, sin día fijado o todavía en juego')}
+ if(!done)h+=hl;if(abi.length)h+=`<h2 id="sf">Sin fecha cerrada, por orden de fecha límite</h2>`+abi.map(li).join('');
+ $('fl').innerHTML=h;$('ord').onclick=()=>{S.desc=!S.desc;draw()};$('irh').onclick=()=>$('hl').scrollIntoView();if($('irs'))$('irs').onclick=()=>$('sf').scrollIntoView()}
+// ---------- rankings ----------
+function rnk(l){const A=[...l].sort((a,b)=>a.e-b.e||a.d.n.localeCompare(b.d.n,'es')),nx=A.find(e=>e.e>=T);
+ $('rl').innerHTML=`<h2>${A.length} cierres de ranking en ${new Set(A.map(e=>e.d.c)).size} disciplinas</h2><p>Cada fecha es la de la clasificación final: ese día la lista decide las plazas.${nx?` El próximo es ${esc(nx.d.n.toLowerCase())}, el ${nx.e.getDate()} de ${ML[nx.e.getMonth()]} de ${nx.e.getFullYear()}.`:''}</p><table class="st"><thead><tr><th>Fecha final</th><th>Faltan</th><th>Disciplina y ranking</th><th>Plazas</th><th>Ranking actual</th></tr></thead><tbody>${A.map(e=>{const q=Math.round((e.e-T)/864e5);return`<tr data-e="${e.i}" class="${old(e)?'old':''}"><td>${e.ap?`${ML[e.e.getMonth()]} ${e.e.getFullYear()}, sin día`:`${e.e.getDate()} ${M[e.e.getMonth()]} ${e.e.getFullYear()}`}</td><td>${q<0?'cerrado':q===0?'hoy':(e.ap?'unos ':'')+q+(q===1?' día':' días')}</td><td><span class="di">${ic(e.d.c)}<span><button class="abre">${esc(e.d.n)}</button><small>${esc(e.n)}</small></span></span></td><td><i class="ev K${e.ap?' ap':''}">${pz(e)}</i><small>${esc(e.u)}</small></td><td>${lk(e)}</td></tr>`}).join('')}</tbody></table>`}
+// ---------- por evento ----------
+const MU=[['Juegos Europeos',e=>/^Estambul/.test(e.p)&&e.s.getFullYear()===2027],['Juegos Panamericanos',e=>/^Juegos Panamericanos/.test(e.n)],['Juegos Asiáticos',e=>/^Juegos Asiáticos/.test(e.n)],['Juegos Africanos',e=>/^Juegos Africanos/.test(e.n)],['Juegos del Pacífico',e=>/^Juegos del Pacífico/.test(e.n)],['Mundial de natación de Budapest',e=>e.d.f==='AQUA'&&/Budapest/.test(e.n)],['Mundial de ciclismo de Alta Saboya',e=>e.d.f==='UCI'&&/Alta Saboya/.test(e.p)],...['Tokio','Shanghái','Montreal','Orlando'].map(c=>['Olympic Q-Series '+c,e=>e.n.startsWith('Olympic Q-Series '+c)])];
+const G=[];for(const e of E){const mu=MU.find(x=>x[1](e)),k=mu?mu[0]:[e.d.c,+e.s,+e.e,e.p,e.k].join();let g=G.find(x=>x.k===k);if(!g)G.push(g={k,mu:!!mu,n:mu?mu[0]:e.n,ev:[]});g.ev.push(e)}
+for(const g of G){if(!g.mu&&g.ev.length>1&&new Set(g.ev.map(e=>e.n.split(',')[0])).size===1)g.n=g.ev[0].n.split(',')[0];else if(!g.mu&&g.ev.length>1)g.n=g.ev.map(e=>e.n).join(' / ');
+ g.s=new Date(Math.min(...g.ev.map(e=>e.s)));g.e=new Date(Math.max(...g.ev.map(e=>e.e)));g.tot={};g.sh=[];g.no=[];
+ for(const e of g.ev){if((e.m+e.w).includes('/')){g.sh.push(e);continue}if(!e.m&&!e.w&&!e.x){g.no.push(e);continue}const u=e.u==='plazas'?'individuales':e.u,t=g.tot[u]||(g.tot[u]=[0,0,0]);t[0]+=+e.m;t[1]+=+e.w;t[2]+=+e.x}
+ g.ds=new Set(g.ev.map(e=>e.d.n)).size}
+const su=t=>t[0]+t[1]+t[2],UO=['atletas','individuales','equipos','parejas','dúos','conjuntos','barcos'];
+const us=g=>Object.entries(g.tot).sort((a,b)=>UO.indexOf(a[0])-UO.indexOf(b[0])),U1={atletas:'atleta',individuales:'individual',equipos:'equipo',parejas:'pareja',dúos:'dúo',conjuntos:'conjunto',barcos:'barco'},un=(u,c)=>c===1?U1[u]:u;
+let ek='Juegos Europeos';
+function evs(l){const ok=new Set(l),A=G.filter(g=>g.ev.some(e=>ok.has(e))||(S.q&&nz(g.n).includes(nz(S.q.trim()))&&!S.fed&&!S.tip&&!S.es)).sort((a,b)=>a.s-b.s||a.e-b.e);if(!A.some(g=>g.k===ek))ek=(A.find(g=>g.mu)||A[0]).k;
+ const gd=g=>fd({s:g.s,e:g.e,ap:g.ev.every(e=>e.ap)});
+ const row=g=>`<button data-g="${G.indexOf(g)}" aria-current="${g.k===ek}">${ic(g.ev[0].d.c)}<span><b>${esc(g.n)}</b><small>${g.mu?g.ds+' disciplinas':esc(g.ev[0].d.n)}. ${gd(g)}</small></span><strong>${us(g).map(([u,t])=>su(t)+' '+un(u,su(t))).join('<br>')||(g.sh.length?'conjunta':g.no.some(e=>e.k==='K')?'sin cupo':'previo')}</strong></button>`;
+ const a=A.filter(g=>g.mu),b=A.filter(g=>!g.mu),y=$('el').scrollTop;$('el').innerHTML=(a.length?'<h3>Eventos con varias disciplinas</h3>'+a.map(row).join(''):'')+(b.length?'<h3>Resto de torneos y rankings</h3>'+b.map(row).join(''):'');$('el').scrollTop=y;
+ const g=G.find(x=>x.k===ek),ps=[...new Set(g.ev.map(e=>e.p).filter(Boolean))];
+ const sec=(t,x)=>x.length?`<h3 style="font-size:18px;margin:22px 0 6px">${t}</h3>`+x.map(e=>`<div class="lw"><button class="li" data-e="${e.i}">${ic(e.d.c)}<span><b>${esc(e.d.n)}</b><small>${esc(e.n)}${e.t?'. '+esc(e.t):''}</small></span><span style="text-align:right"><i class="ev ${e.k}${e.ap?' ap':''}">${pz(e)}</i>${e.m||e.w||e.x?`<small>${esc(e.u)}</small>`:''}</span></button>${lk(e)}</div>`).join(''):'';
+ $('ed').innerHTML=`<h2>${esc(g.n)}</h2><p>${gd(g)}${ps.length?'. '+esc(ps[0]):''}</p><div class="big">${us(g).map(([u,t])=>`<div><b>${su(t)}</b>${{atletas:'plazas de atleta',individuales:'plazas individuales'}[u]&&su(t)>1?{atletas:'plazas de atleta',individuales:'plazas individuales'}[u]:un(u,su(t))}<br>${[t[0]&&t[0]+' masc.',t[1]&&t[1]+' fem.',t[2]&&t[2]+(g.ev.some(e=>e.x&&e.d.f==='FEI')?' abiertas':' mixtas')].filter(Boolean).join(', ')}</div>`).join('')||`<div style="font-size:18px;color:var(--ink)">${g.sh.length?'Sus plazas se reparten en conjunto con otras sedes o torneos.':g.no.some(e=>e.k==='K')?'Da plazas, pero el reglamento no fija cuántas.':'No reparte plazas directas.'}</div>`}</div>${sec('Plazas propias',g.ev.filter(e=>!g.sh.includes(e)&&!g.no.includes(e)))}${sec('Comparte cupo con otras sedes o torneos (no se suma)',g.sh)}${sec('Sin plazas directas: da acceso a otra fase',g.no)}`}
+$('el').onclick=e=>{const b=e.target.closest('[data-g]');if(b){ek=G[b.dataset.g].k;draw(true);const h=$('ed').querySelector('h2'),y=h.getBoundingClientRect().top;if(y<130||y>innerHeight*.7)h.scrollIntoView()}};
+// ---------- fichas ----------
+function fich(l){const op=new Set([...document.querySelectorAll('#fs details[open]')].map(x=>x.dataset.k));
+ $('fs').innerHTML=feds.filter(f=>l.some(e=>e.d.f===f)).map(f=>`<details data-k="${f}" ${S.fed||S.q||op.has(f)?'open':''}><summary>${ic(D.find(d=>d.f===f).c)}<span><b>${esc(deps(f))}</b><small>${esc(F[f])}</small></span></summary>${D.filter(d=>d.f===f).map(d=>{const ev=l.filter(e=>e.d===d).sort((a,b)=>a.s-b.s);if(!ev.length)return'';const wk=d.c==='FBL'?'https://en.wikipedia.org/wiki/Football_at_the_2028_Summer_Olympics':'https://stillmed.olympics.com/media/Documents/Olympic-Games/LA28/'+(PDF[d.c]||d.c)+'-LA28-Qualification-System.pdf';
+ return`<div class="ds"><h3>${ic(d.c)}${esc(d.n)}</h3><p>${[d.t&&'Total: '+d.t,d.h&&'País anfitrión: '+d.h,d.v&&'Universalidad: '+d.v].filter(Boolean).map(esc).join('. ')}. <a href="${wk}">${d.c==='FBL'?'Tabla de clasificación':'Reglamento oficial'}</a></p><table class="st"><thead><tr><th>Proceso</th><th>Fechas</th><th>Sede</th><th>Plazas (${esc(d.u)})</th></tr></thead><tbody>${ev.map(e=>`<tr data-e="${e.i}" class="${old(e)?'old':''}"><td><button class="abre">${esc(e.n)}</button>${xe(e)}${e.t?`<small>${esc(e.t)}</small>`:''}${lk(e)}</td><td>${fd(e)}</td><td>${esc(e.p)}</td><td><i class="ev ${e.k}${e.ap?' ap':''}">${pz(e)}</i>${e.u!==d.u?`<small>${esc(e.u)}</small>`:''}</td></tr>`).join('')}</tbody></table></div>`}).join('')}</details>`).join('')}
+function show(i){const e=E[i],q=e.m||e.w||e.x;$('dx').innerHTML=`<div class="t">${ic(e.d.c)}<div><h2>${esc(e.n)}</h2>${esc(e.d.n)}</div></div><div class="b"><div><p style="color:var(--mut)">${e.k==='P'?(old(e)?'Plazas que repartió':'Plazas que reparte'):e.k==='K'?'Plazas al cierre del ranking':'Fase previa'}</p><div class="n">${full(e)}${q?` <span style="font-size:17px;font-weight:500">${esc(e.u)}</span>`:''}</div></div><dl><dt>Fechas</dt><dd>${fd(e)}</dd>${e.w0?`<dt>Puntúa desde</dt><dd>${e.w0.getDate()} ${M[e.w0.getMonth()]} ${e.w0.getFullYear()}</dd>`:''}<dt>Sede</dt><dd>${esc(e.p||(e.k==='K'?'No tiene':'Por confirmar'))}</dd>${e.t?`<dt>Qué saber</dt><dd>${esc(e.t)}</dd>`:''}<dt>España</dt><dd>${esp(e)?'Vía abierta por continente':'Reservado a otros continentes'}</dd><dt>Federación</dt><dd>${esc(F[e.d.f])}</dd><dt>Tipo</dt><dd>${{P:'Torneo que reparte plazas',K:'Ranking o lista de marcas',C:'Fase previa'}[e.k]}${old(e)?', ya terminado':''}</dd>${e.d.t?`<dt>Total</dt><dd>${esc(e.d.t)}</dd>`:''}</dl>${lkA(e)}<button id="xx">Cerrar</button></div>`;last=document.activeElement;$('dl').hidden=false;$('dl').scrollTop=0;$('dx').focus({preventScroll:true});$('xx').onclick=cer}
+let last=null;const cer=()=>{$('dl').hidden=true;last?.isConnected&&last.focus({preventScroll:true})};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dl').hidden)cer()});
+function draw(keep){for(const v of VS)$(v).hidden=v!==S.v;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.v));
+ $('q').value=S.q;$('fed').value=S.fed;$('tip').value=S.tip;$('fut').checked=S.fut;$('es').checked=S.es;let l=L();if(S.v==='evento'&&!l.length&&S.q&&!S.fed&&!S.tip&&!S.es)l=G.filter(g=>nz(g.n).includes(nz(S.q.trim()))).flatMap(g=>g.ev);$('none').hidden=!!l.length;$('key').hidden=!l.length;
+ if(!l.length){for(const v of VS)$(v).hidden=true}else if(S.v==='linea')line(l,keep);else if(S.v==='calendario')cal(l);else if(S.v==='evento')evs(l);else if(S.v==='fechas')fch(l);else if(S.v==='rankings')rnk(l);else fich(l);
+ try{localStorage.setItem('la28',JSON.stringify(S))}catch{}}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.v=b.dataset.v;history.replaceState(null,'','#'+S.v);draw()}};
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VS.includes(v)){S.v=v;draw()}});
+$('q').oninput=e=>{S.q=e.target.value;draw(true)};$('fed').onchange=e=>{S.fed=e.target.value;draw(true)};$('tip').onchange=e=>{S.tip=e.target.value;draw(true)};$('es').onchange=e=>{S.es=e.target.checked;draw(true)};$('fut').onchange=e=>{S.fut=e.target.checked;draw(true)};
+$('clr').onclick=()=>{S={...S,q:'',fed:'',tip:'',fut:false,es:false};draw()};
+const mv=k=>{const d=new Date(cur.getFullYear(),cur.getMonth()+k,1);if(d>=new Date(2026,0,1)&&d<=new Date(2028,6,1)){cur=d;sel=null;draw()}};
+$('mp').onclick=()=>mv(-1);$('mn').onclick=()=>mv(1);$('mhoy').onclick=()=>{cur=new Date(T.getFullYear(),T.getMonth(),1);sel=T.getDate();draw()};
+$('g').onclick=e=>{const b=e.target.closest('[data-d]');if(b){sel=sel===+b.dataset.d?null:+b.dataset.d;draw()}};
+document.addEventListener('click',e=>{if(e.target.closest('a'))return;const b=e.target.closest('[data-e]');if(b)return show(+b.dataset.e);const f=e.target.closest('.nm[data-f]');if(f){S.fed=f.dataset.f;S.v='federaciones';history.replaceState(null,'','#federaciones');draw();scrollTo(0,0)}if(e.target===$('dl'))cer()});
+let rz=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rz){rz=innerWidth;if(S.v==='linea')draw(true)}});
+draw();document.fonts?.ready.then(()=>{if(S.v==='linea')draw(true)});
+}
+</script></body></html>
