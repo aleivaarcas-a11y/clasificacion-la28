@@ -11,7 +11,15 @@
    "proceso": "GRY|Mundial 2026, conjuntos",
    "como": "Oro en el concurso general del Mundial de Fráncfort. La federación decidirá más adelante qué gimnastas van.",
    "cubre": "conjuntos",
-   "fuente": "https://www.olympics.com/es/noticias/espana-campeona-mundo-conjuntos-gimnasia-ritmica-plaza-juegos-olimpicos-la28"
+   "fuente": "https://www.olympics.com/es/noticias/espana-campeona-mundo-conjuntos-gimnasia-ritmica-plaza-juegos-olimpicos-la28",
+   "nombres": [
+    "Inés Bergua",
+    "Andrea Corral",
+    "Marina Cortelles",
+    "Andrea Fernández",
+    "Lucía Muñoz",
+    "Salma Solaun"
+   ]
   }
  ],
  "resultados": {
@@ -109,16 +117,50 @@
  },
  "avances": [
   {
+   "d": "JUD",
+   "fecha": "2026-12-24",
+   "t": "Ariane Toro encabeza el ranking mundial de -52 kg, con Ayumi Leiva quinta. Ai Tsunoda es segunda en -70 kg y David García Torné, tercero en -66 kg. En -48 kg, Laura Martínez es novena y Eva Pérez Soler, 14.ª. Al cierre van a los Juegos los 17 primeros de cada peso, con un judoca por país.",
+   "f": "https://www.ijf.org/country/esp"
+  },
+  {
    "d": "HOC",
    "fecha": "2026-12-22",
    "t": "La selección masculina cerró en Valencia el primer bloque de la Pro League 2026-2027 con tres victorias, ante Países Bajos, Alemania y Bélgica. El campeón de la liga va a los Juegos.",
    "f": "https://eshockey.es/espana-cierra-la-fih-pro-league-de-valencia-con-una-solida-victoria-ante-belgica-2-1"
   },
   {
+   "d": "WPO",
+   "fecha": "2026-12-17",
+   "t": "La selección femenina ganó sus tres partidos de la fase previa de la Copa del Mundo y jugará en febrero la Superfinal de Atenas, que da una plaza.",
+   "f": "https://www.cnab.cat/espana-clasificada-para-la-superfinal-de-la-world-cup/",
+   "f2": "https://iusport.com/art/153168/cancelados-los-partidos-de-espana-en-el-mundial-de-waterpolo-por-la-exclusion-de-rusia"
+  },
+  {
+   "d": "RU7",
+   "fecha": "2026-12-06",
+   "t": "Las dos selecciones están en la primera división del circuito mundial, cuya fase final reparte cuatro plazas por sexo en 2027. La masculina fue tercera en 2025-2026 y la femenina acaba de ascender. Han empezado el curso con un sexto puesto en Dubái y un octavo en Ciudad del Cabo.",
+   "f": "https://madridsecreto.co/hsbc-svns-worl-championship-rugby-7-valladolid-entradas/",
+   "f2": "https://www.vozpopuli.com/deportes/espana-es-una-potencia-del-rugby-7s-bronce-mundial-de-la-seleccion-masculina-y-regreso-a-la-elite-femenina.html"
+  },
+  {
+   "d": "TKW",
+   "fecha": "2026-11-29",
+   "t": "Adrián Vicente ganó la final del Grand Prix de Astaná en -68 kg y Violeta Díaz fue plata en -49 kg, con Adriana Cerezo cuarta. Todos los resultados suman para el ranking olímpico.",
+   "f": "https://www.telemadrid.es/noticias/deportes/madrileno-adrian-vicente-logra-oro_1_2845916.html",
+   "f2": "https://www.visibilitas.com/taekwondo-grand-prix-astana-violeta-diaz-plata-adriana-cerezo-cuarta/"
+  },
+  {
    "d": "TRI",
    "fecha": "2026-11-28",
    "t": "Cinco hombres entre los 20 primeros del ranking olímpico: Alberto González (5.º), David Cantero (9.º), Roberto Sánchez Mantecón (12.º), Antonio Serrat (13.º) e Izan Edo. En mujeres, Marta Pintanel es 10.ª. Para llevar tres por sexo hay que tener tres entre los 30 primeros al cierre.",
    "f": "https://www.triatlonnoticias.com/triatlon-juegos-olimpico-rio/espana-ranking-olimpico-triatlon-los-angeles-2028/"
+  },
+  {
+   "d": "FBL",
+   "fecha": "2026-11-26",
+   "t": "Las dos selecciones llegan a los torneos que dan las plazas europeas. La sub-21 está en la fase final del Europeo de 2027, con tres plazas, y jugará el grupo B con Albania, Italia y Finlandia. La femenina disputará la Liga de Naciones contra Noruega, Irlanda y Suiza, y la campeona del grupo va a los Juegos.",
+   "f": "https://es.uefa.com/under21/news/02ab-222b9e64e6aa-bf1b37678275-1000--confirmado-el-calendario-de-la-fase-final-del-europeo-sub-21/",
+   "f2": "https://www.insideworldfootball.com/2026/11/04/uefa-draws-2027-nations-league-groups-that-will-decide-europes-2028-olympic-qualifiers/"
   },
   {
    "d": "SRF",
@@ -145,16 +187,35 @@
    "f": "https://www.infobae.com/espana/agencias/2026/08/31/espana-retrocede-en-podios-pero-gana-en-la-clasificacion-por-puntos/"
   },
   {
+   "d": "ROW",
+   "fecha": "2026-08-30",
+   "t": "España metió cuatro barcos en las finales A del Mundial de Ámsterdam. Rodrigo Conde y Caetano Horta fueron cuartos en doble scull, a 1,10 segundos del bronce, y Jaime Canalejo y Javier García, quintos en dos sin timonel. El Mundial de 2027 es el que reparte plazas.",
+   "f": "https://www.avancedeportivo.es/noticias/espana-cierra-el-mundial-de-remo-sin-podios/",
+   "f2": "https://celebworld.es/es-es/post/2026/08/28/conde-y-horta-rozan-el-podio-y-javi-garcia-se-mete-en-la-final-por-las-medallas-del-mundial-de-remo/"
+  },
+  {
    "d": "VBV",
    "fecha": "2026-08-16",
    "t": "Tania Moreno y Sofía Izuzquiza fueron subcampeonas de Europa. Solo la pareja campeona obtenía plaza.",
    "f": "https://www.fivb.com/volleyball-empowerment-teams-complete-podium-sweep-at-cev-eurobeachvolley/"
   },
   {
+   "d": "SAL",
+   "fecha": "2026-08-18",
+   "t": "Jordi Xammar y Marta Cardona ganaron el bronce en el Mundial de 470 de Enoshima. El Mundial de 2027 en Gdynia repartirá las primeras plazas de esa clase.",
+   "f": "https://forbes.es/en/nautik-magazine/1001089/xammar-and-cardona-win-world-bronze-in-enoshima-the-catalan-ties-a-historic-record/"
+  },
+  {
    "d": "TKW",
    "fecha": "2026-08-10",
    "t": "Juan Antonio Milán encabezaba el ranking olímpico de -80 kg. Adrián Vicente era tercero en -68 kg y Sergio Troitiño, cuarto en +80 kg.",
    "f": "https://mundotaekwondo.com/los-mejores-del-mundo-asi-esta-el-top-10-del-ranking-olimpico-masculino-de-taekwondo/"
+  },
+  {
+   "d": "PSL",
+   "fecha": "2026-07-25",
+   "t": "Tres medallas en el Mundial de Oklahoma, en el canal que acogerá la prueba olímpica: oro de Miquel Travé en canoa y bronces de Miren Lazkano en kayak cross y de David Llorente en la contrarreloj de kayak cross.",
+   "f": "https://www.infobae.com/espana/agencias/2026/07/25/miren-lazkano-cierra-el-mundial-con-la-tercera-medalla-de-bronce-para-espana/"
   },
   {
    "d": "CLB",

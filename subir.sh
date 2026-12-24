@@ -3,7 +3,7 @@
 # Uso, desde la Terminal del Mac:
 #   bash "$HOME/Mi unidad /UCAM/ASIGNATURAS/HISTORIA DEL DEPORTE/Claude outputs/Clasificacion LA28/subir.sh"
 # Los resultados de España (espana.json) se actualizan cada semana directamente en GitHub.
-# Este comando nunca los sobrescribe: solo los sube la primera vez.
+# Este comando no pisa unos resultados más recientes que los del Mac.
 set -e
 ORIGEN="$(cd "$(dirname "$0")" && pwd)"
 DESTINO="$HOME/clasificacion-la28"
@@ -26,7 +26,9 @@ git config user.name >/dev/null 2>&1 || git config user.name "$USUARIO"
 git config user.email >/dev/null 2>&1 || git config user.email "$USUARIO@users.noreply.github.com"
 
 rsync -a --exclude ".git" --exclude ".DS_Store" --exclude "espana.json" "$ORIGEN/" "$DESTINO/"
-[ -f espana.json ] || cp "$ORIGEN/espana.json" espana.json
+# espana.json: gana el de fecha más reciente; con la misma fecha, el del Mac
+fecha() { [ -f "$1" ] && sed -n 's/.*"actualizado": *"\([0-9-]*\)".*/\1/p' "$1" | head -1 || true; }
+if [ ! "$(fecha "$ORIGEN/espana.json")" \< "$(fecha espana.json)" ]; then cp "$ORIGEN/espana.json" espana.json; else echo "==> Los resultados de España de GitHub son más recientes: se conservan."; fi
 touch .nojekyll
 git add -A
 if git diff --cached --quiet; then echo "==> No hay cambios nuevos que subir."
