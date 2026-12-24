@@ -1,0 +1,173 @@
+{
+ "actualizado": "2026-12-24",
+ "plazas": [
+  {
+   "d": "GRY",
+   "prueba": "Conjunto femenino",
+   "cantidad": 1,
+   "unidad": "conjunto",
+   "deportistas": 5,
+   "fecha": "2026-08-15",
+   "proceso": "GRY|Mundial 2026, conjuntos",
+   "como": "Oro en el concurso general del Mundial de Fráncfort. La federación decidirá más adelante qué gimnastas van.",
+   "cubre": "conjuntos",
+   "fuente": "https://www.olympics.com/es/noticias/espana-campeona-mundo-conjuntos-gimnasia-ritmica-plaza-juegos-olimpicos-la28"
+  }
+ ],
+ "resultados": {
+  "GRY|Mundial 2026, conjuntos": {
+   "r": "si",
+   "t": "Campeona del mundo. Plaza conseguida, junto a Japón y Brasil.",
+   "f": "https://www.olympics.com/es/noticias/espana-campeona-mundo-conjuntos-gimnasia-ritmica-plaza-juegos-olimpicos-la28"
+  },
+  "GRY|Mundial 2026, individual": {
+   "r": "no",
+   "t": "Daniela Picó fue 19.ª y Alba Bautista 37.ª en la clasificación; ninguna llegó a la final. Las plazas fueron para Alemania, Bulgaria e Italia.",
+   "f": "https://en.wikipedia.org/wiki/2026_Rhythmic_Gymnastics_World_Championships"
+  },
+  "BKB|Mundial femenino": {
+   "r": "no",
+   "t": "Tercera. Perdió la semifinal con Estados Unidos (76-66) y ganó el bronce a Alemania (81-58). El torneo lo ganó Estados Unidos.",
+   "f": "https://en.wikipedia.org/wiki/2026_FIBA_Women's_Basketball_World_Cup"
+  },
+  "HBL|Europeo femenino": {
+   "r": "no",
+   "t": "Duodécima. Pasó a la segunda fase y perdió los cuatro partidos. La plaza fue para Francia.",
+   "f": "https://www.vozpopuli.com/deportes/espana-fuera-del-europeo-femenino-de-balonmano-sin-victorias-en-una-exigente-y-elitista-segunda-ronda.html"
+  },
+  "BMF|Mundial de ciclismo urbano": {
+   "r": "cancelado",
+   "t": "La UCI lo suspendió en octubre por la seguridad en la región. Sus 2+2 plazas quedaron pendientes de un nuevo reparto.",
+   "f": "https://www.todomountainbike.net/competicion/la-cancelacion-del-mundial-de-bmx-pone-en-el-aire-cuatro-plazas-olimpicas-para-los-angeles-2028"
+  },
+  "CRT|Mundial T20 femenino": {
+   "r": "no",
+   "t": "No se clasificó para el torneo. Compitió en la fase previa europea de 2025.",
+   "f": "https://www.espncricinfo.com/team/spain-women-1310204"
+  },
+  "EDR|Mundial de doma": {
+   "r": "no",
+   "t": "Décima por equipos, con 209,379 puntos. Había plaza para los seis primeros, sin contar a Estados Unidos.",
+   "f": "https://rfhe.com/espana-finaliza-decima-por-equipos-en-aachen-y-jose-garcia-mena-nos-representara-en-el-gps/"
+  },
+  "EEV|Mundial de completo": {
+   "r": "no",
+   "t": "Sin equipo. Esteban Benítez, único representante, fue 56.º. Las siete plazas eran para equipos.",
+   "f": "https://www.ociocaballo.com/2026/08/michael-jung-campeon-del-mundo-de-concurso-completo-en-aachen-2026/"
+  },
+  "EJP|Mundial de saltos": {
+   "r": "no",
+   "t": "Decimocuarta de 31 equipos, a 2,33 puntos de entrar en la final. Había siete plazas.",
+   "f": "https://rfhe.com/espana-se-queda-a-233-puntos-de-la-final-por-equipos-y-mantiene-a-tres-jinetes-en-la-lucha-individual/"
+  },
+  "FFB|Mundial de flag football": {
+   "r": "no",
+   "t": "Octava en mujeres; en hombres no participó. Se clasificaron Canadá y México en mujeres, e Italia y Canadá en hombres.",
+   "f": "https://invictusgloves.com/flag-football-olympic-qualification-la28-world-championships-2026/"
+  },
+  "GAR|Mundial 2026, equipos": {
+   "r": "no",
+   "t": "13.ª en mujeres y 16.ª en hombres. Las plazas eran para los tres equipos del podio.",
+   "f": "https://rfegimnasia.es/actualidad/la-artistica-masculina-concluye-su-participacion-en-el-campeonato-del-mundo-de-rotterdam/"
+  },
+  "HOC|Pro League 2025-2026": {
+   "r": "no",
+   "t": "Séptima en hombres y sexta en mujeres. Las plazas fueron para Bélgica y Países Bajos.",
+   "f": "https://www.fih.hockey/events/fih-hockey-worldcup-belgium-netherlands-2026/news/fih-hockey-world-cup-2026-team-profile-spain-women",
+   "f2": "https://hockeyargentinoplus.com.ar/fih-pro-league-belgica-obtuvo-el-titulo-y-los-leones-se-posicionaron-en-el-quinto-lugar/"
+  },
+  "SRF|World Surfing Games 2026": {
+   "r": "no",
+   "t": "Sexta de 50 equipos, con bronce individual de Janire González-Etxabarri. Las plazas por equipos fueron para Perú en hombres y Australia en mujeres.",
+   "f": "https://www.fesurf.es/2026/11/16/espana-concluye-el-mundial-de-surfing-de-peru-con-el-bronce-de-janire-gonzalez-etxabarri/"
+  },
+  "SHO|Mundial de tiro": {
+   "r": "no",
+   "t": "No participó: la federación renunció a viajar a Doha por motivos de seguridad.",
+   "f": "https://www.historiadeportiva.com/2026/11/mundial-de-tiro-deportivo-2026-doha.html"
+  },
+  "TRI|Mundial de relevo mixto 2026": {
+   "r": "no",
+   "t": "Séptima, su segundo mejor resultado en esta prueba. Las plazas fueron para Francia.",
+   "f": "https://www.triatlonnoticias.com/series-mundiales-triatlon/francia-mundial-relevos-mixtos-la-2028/"
+  },
+  "VVO|Continentales femeninos 2026": {
+   "r": "no",
+   "t": "Eliminada en la fase de grupos del Europeo, sin victorias. La plaza europea fue para Turquía.",
+   "f": "https://www.visibilitas.com/voleibol-campeonato-europa-2026-espana-rumania-europeo/"
+  },
+  "VVO|Continentales masculinos 2026": {
+   "r": "no",
+   "t": "No se clasificó para el Europeo. La plaza europea fue para Polonia.",
+   "f": "https://www.teleprensa.com/articulo/deportes/espana-completa-pleno-derrotas-estara-europeo-masculino-voleibol/202508132027172193735.html"
+  },
+  "VBV|Continentales 2026": {
+   "r": "no",
+   "t": "Plata de Tania Moreno y Sofía Izuzquiza en el Europeo. Las plazas fueron para Países Bajos en mujeres y Suecia en hombres.",
+   "f": "https://www.fivb.com/volleyball-empowerment-teams-complete-podium-sweep-at-cev-eurobeachvolley/"
+  }
+ },
+ "avances": [
+  {
+   "d": "HOC",
+   "fecha": "2026-12-22",
+   "t": "La selección masculina cerró en Valencia el primer bloque de la Pro League 2026-2027 con tres victorias, ante Países Bajos, Alemania y Bélgica. El campeón de la liga va a los Juegos.",
+   "f": "https://eshockey.es/espana-cierra-la-fih-pro-league-de-valencia-con-una-solida-victoria-ante-belgica-2-1"
+  },
+  {
+   "d": "TRI",
+   "fecha": "2026-11-28",
+   "t": "Cinco hombres entre los 20 primeros del ranking olímpico: Alberto González (5.º), David Cantero (9.º), Roberto Sánchez Mantecón (12.º), Antonio Serrat (13.º) e Izan Edo. En mujeres, Marta Pintanel es 10.ª. Para llevar tres por sexo hay que tener tres entre los 30 primeros al cierre.",
+   "f": "https://www.triatlonnoticias.com/triatlon-juegos-olimpico-rio/espana-ranking-olimpico-triatlon-los-angeles-2028/"
+  },
+  {
+   "d": "SRF",
+   "fecha": "2026-11-15",
+   "t": "Janire González-Etxabarri ganó el bronce en los World Surfing Games de Perú, un año después de proclamarse campeona del mundo.",
+   "f": "https://www.fesurf.es/2026/11/16/espana-concluye-el-mundial-de-surfing-de-peru-con-el-bronce-de-janire-gonzalez-etxabarri/"
+  },
+  {
+   "d": "GAR",
+   "fecha": "2026-10-22",
+   "t": "Alba Petisco fue octava en la final del concurso general del Mundial de Róterdam.",
+   "f": "https://rfegimnasia.es/artistica-femenina/"
+  },
+  {
+   "d": "BKB",
+   "fecha": "2026-09-13",
+   "t": "La selección femenina ganó el bronce en el Mundial de Berlín, su primer podio mundial desde 2018.",
+   "f": "https://es.euronews.com/2026/09/13/espana-conquista-bronce-mundial-femenino-baloncesto-tras-arrollar-alemania"
+  },
+  {
+   "d": "PSP",
+   "fecha": "2026-08-30",
+   "t": "Plata mundial del K4 500 femenino, distancia olímpica, y primer puesto de España en la clasificación por puntos del Mundial de Poznan.",
+   "f": "https://www.infobae.com/espana/agencias/2026/08/31/espana-retrocede-en-podios-pero-gana-en-la-clasificacion-por-puntos/"
+  },
+  {
+   "d": "VBV",
+   "fecha": "2026-08-16",
+   "t": "Tania Moreno y Sofía Izuzquiza fueron subcampeonas de Europa. Solo la pareja campeona obtenía plaza.",
+   "f": "https://www.fivb.com/volleyball-empowerment-teams-complete-podium-sweep-at-cev-eurobeachvolley/"
+  },
+  {
+   "d": "TKW",
+   "fecha": "2026-08-10",
+   "t": "Juan Antonio Milán encabezaba el ranking olímpico de -80 kg. Adrián Vicente era tercero en -68 kg y Sergio Troitiño, cuarto en +80 kg.",
+   "f": "https://mundotaekwondo.com/los-mejores-del-mundo-asi-esta-el-top-10-del-ranking-olimpico-masculino-de-taekwondo/"
+  },
+  {
+   "d": "CLB",
+   "fecha": "2026-07-12",
+   "t": "Alberto Ginés ganó en Chamonix su primera prueba de la Copa del Mundo de dificultad.",
+   "f": "https://www.infobae.com/espana/agencias/2026/07/12/alberto-gines-rompe-el-maleficio-y-gana-su-primer-oro-en-la-copa-del-mundo-de-escalada/"
+  },
+  {
+   "d": "BK3",
+   "fecha": "2026-03-20",
+   "t": "La selección masculina tiene asegurado un puesto en uno de los preolímpicos, el de Copas, tras ser segunda en la Copa de Campeones. Es una fase previa: todavía no da plaza.",
+   "f": "https://www.feb.es/2026/3/20/baloncesto/largo-camino-los-pasaportes-para-los-angeles-2028/104502.aspx"
+  }
+ ],
+ "cambios": {}
+}
