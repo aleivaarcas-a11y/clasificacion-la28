@@ -534,7 +534,7 @@ td .rk{padding:2px 0 0}.esp{font:600 13px/18px Archivo,sans-serif;border:1px sol
 {
 // ---------- entrada con usuario y contraseña ----------
 // Aquí solo están las huellas de las claves. Es una puerta de acceso: el código y los datos del repositorio siguen siendo públicos
-{const HU=["8fd61c6af5fa9a66b0e003942a0055ebd27fef8a225f3d1efee235e4626ba715", "dde941cd09aaccb3389395e820a2bcbd5ca621cab9c6b3667c40f566cd5f77ab"],KS='la28sesion',$l=i=>document.getElementById(i),hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),un=h=>Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16)),en=new TextEncoder;
+{const HU=["1b98ed01802c95d26e7c2d44ad8c236a4a6f8876fda134e944c0535e9f7d0eba", "1a31fd57442f7880cd0ffcde045153ba22ddf16de85f897f0c271e6a0f21284e"],KS='la28sesion',$l=i=>document.getElementById(i),hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),un=h=>Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16)),en=new TextEncoder;
 const vale=async k=>/^[0-9a-f]{64}$/.test(k||'')&&HU.includes(hx(await crypto.subtle.digest('SHA-256',un(k)))),lee=()=>{for(const m of['localStorage','sessionStorage'])try{const v=self[m].getItem(KS);if(v)return v}catch{}},borra=()=>{for(const m of['localStorage','sessionStorage'])try{self[m].removeItem(KS)}catch{}};
 $l('fuera').onclick=()=>{borra();location.reload()};
 if(!self.crypto?.subtle)$l('le').textContent='Este navegador no permite entrar desde aquí. Abre la página en su dirección https.';
