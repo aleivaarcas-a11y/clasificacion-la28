@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24",
+ "actualizado": "2026-12-28",
  "plazas": [
   {
    "d": "GRY",
@@ -116,6 +116,54 @@
   }
  },
  "avances": [
+  {
+   "d": "TTE",
+   "fecha": "2026-12-10",
+   "t": "Álvaro Robles y María Xiao cerraron el año entre las ocho mejores parejas mixtas del circuito. Llegaron a las Finales de Hong Kong sextos del ranking mundial y perdieron en cuartos con Taiwán. El doble mixto es prueba olímpica.",
+   "f": "https://www.articulo14.es/deportes/maria-xiao-se-despide-de-las-wtt-finals-2026-de-hong-kong-20261210.html",
+   "f2": "https://www.articulo14.es/deportes/maria-xiao-ya-conoce-a-sus-rivales-en-las-wtt-finals-2026-20261207.html"
+  },
+  {
+   "d": "ATH",
+   "fecha": "2026-12-06",
+   "t": "Laura Luengo fue novena en el maratón de Valencia con 2:22:10 y bajó de la mínima olímpica de World Athletics (2:22:20) y de la española (2:23:35). Irene Sánchez-Escribano debutó con 2:22:39 y cumplió la española. La mínima no asegura todavía la plaza: van tres por país como máximo.",
+   "f": "https://maratonradio.com/noticias/maraton-valencia-2026-cronica-resultados/",
+   "f2": "https://www.radiointerior.es/texto-diario/mostrar/6123443/laura-luengo-roza-record-espana-maraton-logra-minima-juegos-2028"
+  },
+  {
+   "d": "JUD",
+   "fecha": "2026-12-06",
+   "t": "Ai Tsunoda ganó la plata en -70 kg y Salvador Cases el bronce en -73 kg en el Grand Slam de Tokio. Niko Sherazadishvili fue quinto en -100 kg.",
+   "f": "https://www.judonoticias.com/espana-brilla-en-el-grand-slam-de-tokio-con-dos-medallas/"
+  },
+  {
+   "d": "BOX",
+   "fecha": "2026-12-01",
+   "t": "Laura Fuertes (51 kg) y Rafael Lozano (55 kg) ganaron el bronce en la final de la Copa del Mundo, en Taskent. Los dos pesos son olímpicos. El Mundial de abril de 2027 reparte las primeras plazas.",
+   "f": "https://www.infobae.com/espana/agencias/2026/12/01/rafael-lozano-bronce-en-la-final-de-la-copa-del-mundo-de-boxeo-al-caer-en-semifinales/",
+   "f2": "https://worldboxing.org/ioc-confirms-gender-parity-in-boxing-at-la28-with-seven-weight-classes-for-both-men-and-women/"
+  },
+  {
+   "d": "SKB",
+   "fecha": "2026-11-24",
+   "t": "Egoitz Bijueska cierra 2026 como número uno del ranking mundial de park, después de revalidar en octubre el título mundial en Asunción. Naia Laso fue quinta en ese Mundial, que puntúa para el ranking olímpico.",
+   "f": "https://www.teleprensa.com/deportes/egoitz-bijueska-recibe-premio-world-skate-como-numero-uno-mundo-park/202611241907222566747.html",
+   "f2": "https://www.vozpopuli.com/deportes/los-angeles-esperan-a-egoitz-bijueska-revalida-su-corona-mundial-de-skate-con-otra-exhibicion-de-oro.html"
+  },
+  {
+   "d": "CTR",
+   "fecha": "2026-10-21",
+   "t": "Sebastián Mora fue cuarto en el omnium del Mundial de Shanghái, a dos puntos del bronce. Tras esa primera prueba puntuable, España aparecía en puestos de clasificación en omnium y madison, tanto en hombres como en mujeres. El ranking se cierra en abril de 2028.",
+   "f": "https://www.trackpiste.com/2026/10/asi-se-vivio-en-shanghai-el-inicio-de.html",
+   "f2": "https://www.ciclo21.com/mundial-pista-2026-espana-clasificada-en-14-pruebas-2026-espana-analisis/"
+  },
+  {
+   "d": "ATH",
+   "fecha": "2026-08-15",
+   "t": "María Pérez ganó el oro europeo de medio maratón marcha en Birmingham, con récord del mundo (1h30:06). Es la distancia de los Juegos de 2028.",
+   "f": "https://www.articulo14.es/deportes/la-leyenda-de-maria-perez-crece-en-birmingham-20260817.html",
+   "f2": "https://www.worldathletics.org/en/news/qualification-system-la28-olympic-games"
+  },
   {
    "d": "JUD",
    "fecha": "2026-12-24",
