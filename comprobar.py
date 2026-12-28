@@ -25,6 +25,13 @@ for p in j['plazas']:
 for k, r in j['resultados'].items():
     if r.get('r') == 'si' and not any(p['proceso'] == k for p in j['plazas']): err.append(f'resultado «si» sin plaza: {k}')
 for a in j.get('avances', []): fecha(a['fecha'], 'avances')
+so = j.get('sin_opcion', {})
+for k, t in so.items():
+    if k not in claves: err.append(f'sin_opcion en proceso desconocido: {k}')
+    if not t: err.append(f'falta el motivo en sin_opcion: {k}')
+for p in j['plazas']:
+    if 'hombres' not in p and 'mujeres' not in p: err.append(f'faltan hombres y mujeres en la plaza: {p["proceso"]}')
+    elif sum(p.get(q, 0) for q in ('hombres', 'mujeres', 'mixtas')) != p.get('deportistas', p.get('cantidad')): err.append(f'hombres y mujeres no suman los deportistas: {p["proceso"]}')
 cam = j.get('cambios', {})
 for k, c in cam.items():
     if k not in claves: err.append(f'cambio en proceso desconocido: {k}')
@@ -33,7 +40,7 @@ for k, c in cam.items():
 print('PENDIENTES DE RESULTADO')
 for k, e in claves.items():
     fin = cam.get(k, {}).get('fin', e[3].replace('~', ''))
-    if (not otro.search(e[1]) or 'África y Europa' in e[1]) and e[8] != 'C' and fin < hoy.isoformat() and k not in j['resultados']: print('  ', k, fin)
+    if (not otro.search(e[1]) or 'África y Europa' in e[1]) and e[8] != 'C' and fin < hoy.isoformat() and k not in j['resultados'] and k not in so: print('  ', k, fin)
 print('PRÓXIMOS 60 DÍAS')
 for k, e in claves.items():
     ini = cam.get(k, {}).get('inicio', e[2].replace('~', ''))
